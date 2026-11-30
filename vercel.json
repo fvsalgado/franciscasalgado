@@ -81,13 +81,33 @@
       "permanent": true
     },
     {
+      "source": "/fundme",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/fundme.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/en/fundme",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/en/fundme.html",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
       "source": "/tv",
-      "destination": "/fundme?ecra",
+      "destination": "/",
       "permanent": false
     },
     {
       "source": "/ecra",
-      "destination": "/fundme?ecra",
+      "destination": "/",
       "permanent": false
     }
   ],

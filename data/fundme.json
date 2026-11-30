@@ -1,6 +1,7 @@
 {
   "nota": "A angariação «Rumo à Florida» (/fundme). O total online vem da Stripe; o que se dá no clube, em dinheiro, e o que chega pela Fundação do Desporto escreve-se em «manuais». Ver o README, secção «Rumo à Florida».",
-  "aberto": true,
+  "aberto": false,
+  "noAr": false,
   "meta": 5000,
   "inicio": "2026-11-16",
   "partida": "2027-01-03",
