@@ -421,6 +421,10 @@ for (const l of ['pt', 'en']) {
    antigo faz um motor voltar cá menos vezes; um lastmod de hoje em páginas que
    não mexeram faz o contrário e queima confiança. Por isso a data é a da
    última revisão dos dados, e não a de hoje. */
+/* O /fundme pode estar fora do ar (`noAr: false` em data/fundme.json): o
+   vercel.json manda-o para a página inicial, e um endereço que redireciona
+   não tem lugar no sitemap. */
+const fundmeNoAr = (await ler('data/fundme.json').catch(() => ({}))).noAr !== false;
 const MAPA = [
   ['', 'weekly', '1.0', ['index.html', 'data/perfil.json']],
   ['resultados.html', 'weekly', '0.9', ['resultados.html', 'data/resultados.json', 'data/perfil.json']],
@@ -429,7 +433,7 @@ const MAPA = [
   ['imprensa.html', 'monthly', '0.7', ['imprensa.html', 'data/imprensa.json']],
   ['parcerias.html', 'monthly', '0.7', ['parcerias.html', 'data/apoios.json', 'data/canais.json']],
   ['fundme.html', 'daily', '0.7', ['fundme.html', 'data/fundme.json']],
-];
+].filter(([f]) => f !== 'fundme.html' || fundmeNoAr);
 
 /* A data vem do git, e uma por página.
  *

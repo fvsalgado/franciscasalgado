@@ -309,6 +309,16 @@ feito, que é o argumento mais concreto para quem está a pensar entrar.
 
 ## Rumo à Florida (/fundme)
 
+> **Fora do ar desde 30 de novembro de 2026, temporariamente**, com o ecrã da
+> TV. O `vercel.json` manda `/fundme` e `/fundme.html` para a página inicial,
+> `/en/fundme` e `/en/fundme.html` para `/en`, e `/tv` e `/ecra` também para a
+> página inicial (redirecionamentos temporários, 307). Em `data/fundme.json`,
+> `aberto: false` fecha os pagamentos na própria função, e `noAr: false` tira a
+> página do sitemap. Os ficheiros, as funções e o `/fundme/gerir` ficam como
+> estavam. **Para voltar:** apagar esses seis redirecionamentos (e repor os de
+> `/tv` e `/ecra` para `/fundme?ecra`), pôr `aberto: true` e `noAr: true`, e
+> correr a sequência do costume.
+
 A angariação para a viagem ao Junior Orange Bowl: `franciscasalgado.golf/fundme`
 e `/en/fundme` (o `vercel.json` reescreve as duas para o `.html`). Quem apoia
 segue um cartão de três passos numerados: **1** escolhe o valor (seis botões
@@ -411,6 +421,7 @@ pagamento. As contas estão em `api/fundme/_comum.js`, separadas da rede.
 | | |
 |---|---|
 | `aberto` | `false` fecha o botão, sem mexer em mais nada |
+| `noAr` | `false` quando a página está fora do ar: o `scripts/seo.mjs` deixa-a fora do sitemap. Os redirecionamentos que a tiram do ar estão no `vercel.json` |
 | `meta`, `inicio`, `partida` | a meta em euros, o primeiro dia do gráfico e o dia da partida (a contagem «faltam N dias») |
 | `valores`, `valorInicial`, `minimo`, `maximo` | os botões de valor (até cinco, mais «Outro») e os limites de um apoio. `valorInicial: null` — nenhum vem escolhido, é quem apoia que escolhe (decisão da família); um número pré-escolhe esse |
 | `pagamentos` | a lista de reserva dos modos de pagamento, só para quando a Stripe não responder (ver acima) |

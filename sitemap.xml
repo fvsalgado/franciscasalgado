@@ -56,15 +56,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://franciscasalgado.golf/fundme.html</loc>
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://franciscasalgado.golf/fundme.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://franciscasalgado.golf/en/fundme.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://franciscasalgado.golf/fundme.html" />
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://franciscasalgado.golf/en</loc>
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://franciscasalgado.golf/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://franciscasalgado.golf/en" />
@@ -116,15 +107,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://franciscasalgado.golf/parcerias.html" />
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://franciscasalgado.golf/en/fundme.html</loc>
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://franciscasalgado.golf/fundme.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://franciscasalgado.golf/en/fundme.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://franciscasalgado.golf/fundme.html" />
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 </urlset>
