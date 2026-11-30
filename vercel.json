@@ -113,14 +113,6 @@
   ],
   "rewrites": [
     {
-      "source": "/p/:token",
-      "destination": "https://travertina.casa/francisca/p/:token/index.html"
-    },
-    {
-      "source": "/p/:token/:ficheiro",
-      "destination": "https://travertina.casa/francisca/p/:token/:ficheiro"
-    },
-    {
       "source": "/bola/static/:caminho(.*)",
       "destination": "https://eu-assets.i.posthog.com/static/:caminho"
     },
@@ -150,19 +142,6 @@
     }
   ],
   "headers": [
-    {
-      "source": "/p/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        }
-      ]
-    },
     {
       "source": "/fonts/(.*)",
       "headers": [

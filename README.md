@@ -307,15 +307,6 @@ Creator; numa conta pessoal a Graph API dá as publicações mas não as contas.
 de marca, e aparecem na página de apoios. Mostram o trabalho de patrocínio já
 feito, que é o argumento mais concreto para quem está a pensar entrar.
 
-## As propostas (/p/…)
-
-`franciscasalgado.golf/p/<token>` é uma proposta a um patrocinador. Não vive
-neste repositório, que é público: o `vercel.json` reescreve `/p/:token` (e os
-ficheiros ao lado, como `/p/:token/proposta.pdf`) para a pasta
-`public/francisca/p/` do repositório privado `casa-travertina`, servida em
-travertina.casa. Fica fora dos motores de busca (`robots.txt` e
-`X-Robots-Tag`), e o aviso de abertura também é de lá (`francisca-aviso`).
-
 ## Rumo à Florida (/fundme)
 
 > **Fora do ar desde 30 de novembro de 2026, temporariamente**, com o ecrã da

@@ -5,7 +5,6 @@ Disallow: /termos.html
 Disallow: /en/privacidade.html
 Disallow: /en/termos.html
 Disallow: /scripts/
-Disallow: /p/
 
 # O sítio existe em português, na raiz, e em inglês, em /en/. As duas versões
 # declaram-se uma à outra em hreflang; o português é o x-default.
