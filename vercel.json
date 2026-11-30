@@ -113,6 +113,10 @@
   ],
   "rewrites": [
     {
+      "source": "/tap",
+      "destination": "https://travertina.casa/francisca/tap"
+    },
+    {
       "source": "/p/:token",
       "destination": "https://travertina.casa/francisca/p/:token/index.html"
     },
@@ -150,6 +154,19 @@
     }
   ],
   "headers": [
+    {
+      "source": "/tap",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
     {
       "source": "/p/(.*)",
       "headers": [
