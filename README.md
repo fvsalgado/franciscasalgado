@@ -313,8 +313,10 @@ feito, que é o argumento mais concreto para quem está a pensar entrar.
 neste repositório, que é público: o `vercel.json` reescreve `/p/:token` (e os
 ficheiros ao lado, como `/p/:token/proposta.pdf`) para a pasta
 `public/francisca/p/` do repositório privado `casa-travertina`, servida em
-travertina.casa. Fica fora dos motores de busca (`robots.txt` e
-`X-Robots-Tag`), e o aviso de abertura também é de lá (`francisca-aviso`).
+travertina.casa. Fica fora dos motores de busca pelo `X-Robots-Tag` e pelo
+`noindex` da própria página, e **não** pelo `robots.txt`: um `Disallow` impedia
+o LinkedIn, o Facebook e outros de ler a pré-visualização do link (e também de
+ver o `noindex`). O aviso de abertura também é de lá (`francisca-aviso`).
 
 ## Rumo à Florida (/fundme)
 
