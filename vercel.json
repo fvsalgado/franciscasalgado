@@ -117,6 +117,10 @@
       "destination": "https://travertina.casa/francisca/tap"
     },
     {
+      "source": "/ey",
+      "destination": "https://travertina.casa/francisca/ey"
+    },
+    {
       "source": "/p/:token",
       "destination": "https://travertina.casa/francisca/p/:token/index.html"
     },
@@ -155,7 +159,7 @@
   ],
   "headers": [
     {
-      "source": "/tap",
+      "source": "/(tap|ey)",
       "headers": [
         {
           "key": "X-Robots-Tag",

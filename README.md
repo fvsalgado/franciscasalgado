@@ -309,9 +309,9 @@ feito, que é o argumento mais concreto para quem está a pensar entrar.
 
 ## As propostas (/p/…)
 
-`franciscasalgado.golf/p/<token>` é uma proposta a um patrocinador; a da TAP tem também o endereço curto `franciscasalgado.golf/tap`, que se dita ao telefone. Não vive
+`franciscasalgado.golf/p/<token>` é uma proposta a um patrocinador; a da TAP e a da EY têm também os endereços curtos `franciscasalgado.golf/tap` e `franciscasalgado.golf/ey`, que se ditam ao telefone. Não vive
 neste repositório, que é público: o `vercel.json` reescreve `/p/:token` (e os
-ficheiros ao lado, como `/p/:token/proposta.pdf`), e `/tap` para o `/francisca/tap` de lá, para a pasta
+ficheiros ao lado, como `/p/:token/proposta.pdf`), e `/tap` e `/ey` para o `/francisca/tap` e o `/francisca/ey` de lá, para a pasta
 `public/francisca/p/` do repositório privado `casa-travertina`, servida em
 travertina.casa. Fica fora dos motores de busca pelo `X-Robots-Tag` e pelo
 `noindex` da própria página, e **não** pelo `robots.txt`: um `Disallow` impedia
