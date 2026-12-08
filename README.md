@@ -320,15 +320,19 @@ ver o `noindex`). O aviso de abertura também é de lá (`francisca-aviso`).
 
 ## Rumo à Florida (/fundme)
 
-> **Fora do ar desde 30 de novembro de 2026, temporariamente**, com o ecrã da
-> TV. O `vercel.json` manda `/fundme` e `/fundme.html` para a página inicial,
+> **Fora do ar desde 30 de novembro de 2026**, com o ecrã da TV. O
+> `vercel.json` manda `/fundme` e `/fundme.html` para a página inicial,
 > `/en/fundme` e `/en/fundme.html` para `/en`, e `/tv` e `/ecra` também para a
 > página inicial (redirecionamentos temporários, 307). Em `data/fundme.json`,
 > `aberto: false` fecha os pagamentos na própria função, e `noAr: false` tira a
-> página do sitemap. Os ficheiros, as funções e o `/fundme/gerir` ficam como
-> estavam. **Para voltar:** apagar esses seis redirecionamentos (e repor os de
-> `/tv` e `/ecra` para `/fundme?ecra`), pôr `aberto: true` e `noAr: true`, e
-> correr a sequência do costume.
+> página do sitemap.
+>
+> **A 8 de dezembro de 2026 o Fábio decidiu que não vai haver campanha.** A
+> página de gestão também saiu do ar: `/fundme/gerir` e `/fundme-gerir.html`
+> vão para a página inicial (307). Os ficheiros e as funções ficam no
+> repositório, fechados como acima. **Para voltar:** apagar esses oito
+> redirecionamentos (e repor os de `/tv` e `/ecra` para `/fundme?ecra`), pôr
+> `aberto: true` e `noAr: true`, e correr a sequência do costume.
 
 A angariação para a viagem ao Junior Orange Bowl: `franciscasalgado.golf/fundme`
 e `/en/fundme` (o `vercel.json` reescreve as duas para o `.html`). Quem apoia
