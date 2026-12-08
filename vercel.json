@@ -109,6 +109,16 @@
       "source": "/ecra",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/fundme/gerir",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/fundme-gerir.html",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [
