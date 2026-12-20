@@ -318,6 +318,25 @@ travertina.casa. Fica fora dos motores de busca pelo `X-Robots-Tag` e pelo
 o LinkedIn, o Facebook e outros de ler a pré-visualização do link (e também de
 ver o `noindex`). O aviso de abertura também é de lá (`francisca-aviso`).
 
+## A página de Miami (/miami)
+
+`franciscasalgado.golf/miami` é o guia da viagem ao Junior Orange Bowl
+(31/12/2026 a 8/1/2027), oferecido pelo tio Fábio à Francisca e ao Pedro. Diz
+onde dormem e a que horas ela joga, e este repositório é público: por isso o
+`miami/index.html` só tem a página **cifrada** e uma porta que pede a
+palavra-passe. O telemóvel decifra-a ali mesmo e lembra-se dela.
+
+A palavra-passe não está escrita em lado nenhum do repositório. Para mudar a
+página, decifra-se fora do repositório, edita-se e volta-se a cifrar:
+
+```
+MIAMI_PASSE=… node scripts/miami.mjs abrir /tmp/miami.html
+MIAMI_PASSE=… node scripts/miami.mjs fechar /tmp/miami.html
+```
+
+Fica fora dos motores de busca pelo `X-Robots-Tag` e pelo `noindex` da página,
+como as propostas. Não entra no `sitemap.xml` nem nas páginas em inglês.
+
 ## Rumo à Florida (/fundme)
 
 > **Fora do ar desde 30 de novembro de 2026**, com o ecrã da TV. O
