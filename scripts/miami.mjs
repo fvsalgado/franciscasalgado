@@ -39,7 +39,7 @@ function paraOSitio(html) {
     .replace(/<link rel="preconnect"[^>]*>\n?/g, '')
     .replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\n?/, LETRAS)
     .replace(/<meta name="claude:search"[^>]*>\n?/, '')
-    .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">');
+    .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">');
 }
 
 const LETRAS = `<style>
