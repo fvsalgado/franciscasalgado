@@ -155,6 +155,10 @@
       "destination": "/en/index.html"
     },
     {
+      "source": "/miami",
+      "destination": "/miami/index.html"
+    },
+    {
       "source": "/fundme",
       "destination": "/fundme.html"
     },
@@ -178,6 +182,23 @@
         {
           "key": "Referrer-Policy",
           "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/miami(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
