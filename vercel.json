@@ -203,6 +203,15 @@
       ]
     },
     {
+      "source": "/miami/sw.js",
+      "headers": [
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/miami"
+        }
+      ]
+    },
+    {
       "source": "/p/(.*)",
       "headers": [
         {

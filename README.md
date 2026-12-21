@@ -337,6 +337,13 @@ MIAMI_PASSE=… node scripts/miami.mjs fechar /tmp/miami.html
 Fica fora dos motores de busca pelo `X-Robots-Tag` e pelo `noindex` da página,
 como as propostas. Não entra no `sitemap.xml` nem nas páginas em inglês.
 
+Abre sem rede: `miami/sw.js` guarda a página (cifrada, como está no sítio) e
+as letras no telemóvel. O `vercel.json` deixa-o mandar em `/miami`
+(`Service-Worker-Allowed`). O tempo vem da Open-Meteo e o câmbio da
+Frankfurter (BCE), ambos sem chave, e ficam guardados no telemóvel com a hora
+a que vieram. `?agora=2027-01-03T07:00-05:00` mostra a página como estaria
+nessa hora, para ensaiar.
+
 ## Rumo à Florida (/fundme)
 
 > **Fora do ar desde 30 de novembro de 2026**, com o ecrã da TV. O
