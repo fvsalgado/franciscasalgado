@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-19",
+  "atualizado": "2026-12-21",
   "playerId": 39992,
   "ficha": "https://www.europeangolfrankings.com/players/39992",
   "nome": "Francisca Salgado",
@@ -7,12 +7,26 @@
   "pais": "Portugal",
   "clube": "Vale de Janelas",
   "escalao": "U18",
-  "provasContadas": 6,
+  "provasContadas": 7,
   "posicao": 648,
   "pontos": 2820.17,
   "mediaVolta": 79.6,
   "mediaCr": 76.24,
   "provas": [
+    {
+      "pos": 2,
+      "evento": "Morgado International Junior Classic 2026",
+      "campo": "Nau Morgado Golf Resort",
+      "pais": "Portugal",
+      "data": "2026-12-04",
+      "voltas": [
+        73,
+        67,
+        72
+      ],
+      "total": 212,
+      "pontos": 127.49
+    },
     {
       "pos": 69,
       "evento": "Italian International U18 Girls Stroke Play Championship 2026",

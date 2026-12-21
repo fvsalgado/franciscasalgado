@@ -1,11 +1,50 @@
 {
- "atualizado": "2026-11",
+ "atualizado": "2026-12",
  "nota": {
   "pt": "O número de provas de cada época vem do registo federado dela na Federação Portuguesa de Golfe; a lista mostra as que têm classificação apurada. Voltas e classificações da FPG, do European Golf Rankings, das federações organizadoras e da imprensa desportiva. Cada prova indica a sua fonte.",
   "en": "The number of events in each season comes from her federated record at the Portuguese Golf Federation; the list shows those with a confirmed placing. Rounds and placings from the FPG, the European Golf Rankings, the organising federations and the sports press. Every event names its source."
  },
  "proximas": [],
  "provas": [
+  {
+   "id": "egr-2026-12-04",
+   "ano": 2026,
+   "data": "2026-12-04",
+   "torneio": {
+    "pt": "Morgado International Junior Classic 2026",
+    "en": "Morgado International Junior Classic 2026"
+   },
+   "campo": "Nau Morgado Golf Resort",
+   "local": {
+    "pt": "Portugal",
+    "en": "Portugal"
+   },
+   "pais": "PT",
+   "pos": 2,
+   "voltas": [
+    73,
+    67,
+    72
+   ],
+   "total": 212,
+   "par": null,
+   "escalao": {
+    "pt": "U18",
+    "en": "U18"
+   },
+   "selos": [
+    "wagr"
+   ],
+   "nota": {
+    "pt": "Entrada automática a partir da ficha no European Golf Rankings. Falta confirmar o nome em português, o par e a nota de prova.",
+    "en": "Added automatically from the European Golf Rankings profile. The Portuguese name, the score to par and the event note are still to be confirmed."
+   },
+   "porRever": true,
+   "fonte": {
+    "nome": "European Golf Rankings",
+    "url": "https://www.europeangolfrankings.com/players/39992"
+   }
+  },
   {
    "id": "taca-fpg-2026",
    "ano": 2026,
