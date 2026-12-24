@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-PT" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Página não encontrada — Francisca Salgado</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#F7F5EE" />
+<script>/* o tema antes do primeiro desenho: claro, a não ser que a pessoa tenha escolhido o escuro (js/casca.js) */try{var t=localStorage.getItem('fs-tema');if(t==='escuro'||t==='claro'){document.documentElement.dataset.tema=t;if(t==='escuro')document.querySelector('meta[name="theme-color"]').content='#091411';}}catch(e){}</script>
+<script>/* Um só ficheiro serve todos os endereços que não existem, nas duas línguas. Um endereço de /en/ lê-se em inglês; os outros, em português. Sem JavaScript, veem-se as duas. */(function(d){var en=/^\/en(\/|$)/.test(location.pathname);d.lang=en?'en':'pt-PT';d.className+=' so-'+(en?'en':'pt');if(en)document.title='Page not found — Francisca Salgado';})(document.documentElement)</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/css/site.css" />
+<style>.so-en [data-so="pt"],.so-pt [data-so="en"]{display:none}</style>
+</head>
+<body>
+
+<div class="grao" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><span class="cur__p"></span><span class="cur__a" id="curA"></span></div>
+
+<header id="nav"></header>
+
+<main id="conteudo">
+
+<section class="topo-p" data-so="pt" lang="pt-PT">
+  <div class="env">
+    <p class="rot">Erro 404</p>
+    <h1 class="d d--l">Esta bola saiu do campo</h1>
+    <p class="txt topo-p__t">A página que procura não existe ou mudou de endereço.</p>
+    <div class="topo-p__bt">
+      <a class="cap cap--cheio" href="/" data-mag>Página inicial</a>
+      <a class="cap" href="/resultados.html" data-mag>Época a época</a>
+      <a class="cap" href="/imprensa.html" data-mag>Imprensa</a>
+      <a class="cap" href="/parcerias.html" data-mag>Parcerias</a>
+    </div>
+  </div>
+</section>
+
+<section class="topo-p" data-so="en" lang="en">
+  <div class="env">
+    <p class="rot">Error 404</p>
+    <h1 class="d d--l">This one went out of bounds</h1>
+    <p class="txt topo-p__t">The page you are looking for does not exist, or has moved.</p>
+    <div class="topo-p__bt">
+      <a class="cap cap--cheio" href="/en" data-mag>Home</a>
+      <a class="cap" href="/en/resultados.html" data-mag>Season by season</a>
+      <a class="cap" href="/en/imprensa.html" data-mag>Press</a>
+      <a class="cap" href="/en/parcerias.html" data-mag>Partnerships</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pe" id="pe"></footer>
+
+<script type="module" src="/js/pagina.js" data-pagina="erro"></script>
+</body>
+</html>

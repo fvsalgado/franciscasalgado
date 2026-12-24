@@ -102,6 +102,7 @@ const pessoa = {
   award: titulos,
   sameAs: [
     'https://www.instagram.com/francisca_salgado_/',
+    'https://www.linkedin.com/in/francisca-salgado-39769b2b9',
     'https://portal.fpg.pt/perfil/francisca-salgado/',
     'https://www.europeangolfrankings.com/players/39992',
     'https://www.wagr.com/playerprofile/francisca-salgado-43158',
@@ -194,6 +195,8 @@ const evento = (p, l = 'pt') => {
   return e;
 };
 
+const ordEn = (n) => `${n}${['th', 'st', 'nd', 'rd'][n % 100 >= 11 && n % 100 <= 13 ? 0 : n % 10] || 'th'}`;
+
 const listaResultados = (l) => ({
   '@type': 'ItemList',
   name: NOMES[l].listaR,
@@ -203,7 +206,7 @@ const listaResultados = (l) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: p.pos != null
-      ? `${tx(p.torneio, l)} — ${p.pos}.${l === 'en' ? '' : 'º '}${l === 'en' ? 'th place' : 'lugar'}`
+      ? `${tx(p.torneio, l)} — ${l === 'en' ? `${ordEn(p.pos)} place` : `${p.pos}.º lugar`}`
       : tx(p.torneio, l),
     item: evento(p, l),
   })),
@@ -336,56 +339,6 @@ const PAGINAS = {
 const INICIO = '<!-- dados:início -->';
 const FIM = '<!-- dados:fim -->';
 
-/* ── a próxima prova, escrita no HTML ──────────────────────────────────────
- *
- * A tira do hero é preenchida por JavaScript, e no HTML que sai do servidor
- * dizia «A carregar…». Um navegador resolve isso em milissegundos; um motor de
- * busca ou um assistente que leia o HTML sem correr JavaScript ficava a saber
- * que a próxima prova dela é «a carregar».
- *
- * Fica escrita aqui, e o JavaScript continua a reescrevê-la ao abrir — o que
- * está no ficheiro é o que era verdade quando isto correu, e o que o visitante
- * vê é o que é verdade agora. Se não houver prova marcada, fica o último
- * resultado, que é o que o próprio JavaScript faria.
- */
-const MESES_C = {
-  pt: ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'],
-  en: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
-};
-
-function proximaNoHtml(html, l) {
-  if (!html.includes('id="proxQ"')) return html;
-
-  const hoje = new Date().toISOString().slice(0, 10);
-  const marcadas = (resultados.proximas || [])
-    .filter((p) => p.data && p.data >= hoje)
-    .sort((a, b) => a.data.localeCompare(b.data));
-
-  const curta = (p) => {
-    if (p.dataTexto) return tx(p.dataTexto, l);
-    const [, m, d] = p.data.split('-');
-    return `${Number(d)} ${MESES_C[l][Number(m) - 1]}`;
-  };
-
-  let rot;
-  let texto;
-  if (marcadas.length) {
-    rot = l === 'en' ? 'Next event' : 'Próxima prova';
-    texto = `${curta(marcadas[0])} · ${tx(marcadas[0].torneio, l)}`;
-  } else {
-    const ultima = provas[0];
-    if (!ultima) return html;
-    rot = l === 'en' ? 'Latest result' : 'Último resultado';
-    const lugar = ultima.posTexto ? tx(ultima.posTexto, l)
-      : (ultima.pos != null ? `${ultima.posT ? 'T' : ''}${ultima.pos}.${l === 'en' ? '' : 'º'}` : '');
-    texto = [tx(ultima.torneio, l), lugar].filter(Boolean).join(' · ');
-  }
-
-  return html
-    .replace(/(<span id="proxR"[^>]*>)[^<]*(<\/span>)/, `$1${rot}$2`)
-    .replace(/(<span class="prox__q num" id="proxQ"[^>]*>)[^<]*(<\/span>)/, `$1${texto}$2`);
-}
-
 /* Corre nas duas árvores. As páginas de /en/ nascem de scripts/traduzir.mjs,
    que corre antes desta — e trazem de lá a marca e os dados portugueses; é
    aqui que ficam com os seus. */
@@ -407,8 +360,7 @@ for (const l of ['pt', 'en']) {
     const grafo = { '@context': 'https://schema.org', '@graph': await montar(html, l) };
     const bloco = `${INICIO}\n<script type="application/ld+json">\n${
       JSON.stringify(grafo, null, 2)}\n</script>\n${FIM}`;
-    let saida = html.slice(0, i) + bloco + html.slice(f + FIM.length);
-    saida = proximaNoHtml(saida, l);
+    const saida = html.slice(0, i) + bloco + html.slice(f + FIM.length);
     if (saida === html) continue;
     if (!SECO) await writeFile(new URL(caminho, RAIZ), saida);
     mexidos += 1;
@@ -496,9 +448,9 @@ const llms = `# Francisca Salgado
 > Amadora Feminina. ${n('Títulos nacionais')} títulos nacionais, ${n('Vitórias')} vitórias em prova.
 > Escalão ${perfil.escalao}. Sítio oficial: ${SITIO}/
 
-Este é o sítio oficial da jogadora. Os dados são verificáveis: cada resultado
-indica a fonte, e as classificações de ranking são lidas na hora das fichas
-oficiais em vez de escritas à mão.
+Este é o sítio oficial da jogadora. Os resultados indicam a fonte sempre que
+existe, com ligação quando é pública, e as classificações de ranking são lidas
+na hora das fichas oficiais em vez de escritas à mão.
 
 ## Factos
 
@@ -527,6 +479,7 @@ hreflang. O português é o original; o inglês é tradução dele.
 - birdie@franciscasalgado.golf — parcerias, imprensa, convites e pedidos de
   fotografias
 - Instagram: @francisca_salgado_
+- LinkedIn: https://www.linkedin.com/in/francisca-salgado-39769b2b9
 
 ## Páginas
 
@@ -534,7 +487,7 @@ hreflang. O português é o original; o inglês é tradução dele.
 - ${SITIO}/resultados.html — época a época: o que aconteceu em cada ano, as provas com voltas, total e fonte, e a imprensa desse ano
 - ${SITIO}/jogadora.html — a ficha dela para quem treina: rankings, o saco, a equipa técnica e contacto
 - ${SITIO}/witb.html — o equipamento, taco a taco: marca, modelo, loft e shaft de cada, mais bola, luva e saco
-- ${SITIO}/imprensa.html — biografia curta, ficha, citações com fonte, fotografias e fichas oficiais
+- ${SITIO}/imprensa.html — comunicados, biografia curta, ficha, citações com fonte, fotografias e fichas oficiais
 - ${SITIO}/parcerias.html — quem apoia, o que um apoio pode cobrir, e como falar com ela
 
 ## Perguntas e respostas
@@ -546,7 +499,10 @@ ${(perfil.perguntas || []).map((q) => `### ${tx(q.p)}\n\n${tx(q.r)}`).join('\n\n
 - Handicap: índice WHS lido do registo da Federação Portuguesa de Golfe. O
   número de hoje está em ${SITIO}/api/handicap; a história completa, com a data
   de cada alteração, em ${SITIO}/data/handicap-historico.json. O índice muda
-  volta a volta — não o cite a partir de texto guardado em cache.
+  volta a volta — não o cite a partir de texto guardado em cache. Nos dados, um
+  índice negativo é um handicap «plus», melhor do que scratch: −1.4 escreve-se
+  e lê-se +1,4.
+- Melhor volta: ${perfil.melhorVolta.v} (${perfil.melhorVolta.par < 0 ? '−' : '+'}${Math.abs(perfil.melhorVolta.par)}), no ${tx(perfil.melhorVolta.x)}.
 - Rankings: a posição no World Amateur Golf Ranking e no European Golf Rankings
   muda todas as semanas. Leia-as em ${SITIO}/api/wagr e ${SITIO}/api/egr.
 - Equipamento: ${saco.tacos?.length ? `${SITIO}/witb.html` : ''} — driver, madeiras,

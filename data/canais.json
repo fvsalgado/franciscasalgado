@@ -18,9 +18,19 @@
       "url": "https://www.instagram.com/francisca_salgado_/"
     },
     {
+      "chave": "linkedin",
+      "tipo": "contacto",
+      "nome": "LinkedIn",
+      "sub": "Francisca Salgado",
+      "url": "https://www.linkedin.com/in/francisca-salgado-39769b2b9"
+    },
+    {
       "chave": "bandeira",
       "tipo": "ficha",
-      "nome": "Ficha na FPG",
+      "nome": {
+        "pt": "Ficha na FPG",
+        "en": "FPG profile"
+      },
       "sub": {
         "pt": "Federação Portuguesa de Golfe",
         "en": "Portuguese Golf Federation"

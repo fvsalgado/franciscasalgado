@@ -117,8 +117,12 @@ export async function apoios(cx, lingua = 'pt') {
      em mais nada. */
   const cartao = (i) => {
     if (i.foto) return cartaoFoto(i);
+    /* `larg` é a largura do logótipo em percentagem da placa. Com a mesma altura
+       para todos, um símbolo redondo ficava enorme e um nome comprido um fio;
+       com a mesma largura, ao contrário. O número acerta o peso à vista, logo a
+       logo, e está em data/apoios.json. */
     const dentro = i.logo
-      ? `<img src="/img/logos/${i.logo}" alt="${i.nome}" loading="lazy" decoding="async" data-credito-feito="1" />`
+      ? `<img src="/img/logos/${i.logo}" alt="${i.nome}"${i.larg ? ` style="width:${i.larg}%"` : ''} loading="lazy" decoding="async" data-credito-feito="1" />`
       : `<span class="apoio__n">${i.nome}</span>`;
     /* A placa adapta-se ao logótipo, e não o contrário. `fundo` pode ser
        «escuro», para marcas desenhadas a branco, ou uma cor da casa — assim não
@@ -127,7 +131,7 @@ export async function apoios(cx, lingua = 'pt') {
     const placa = i.fundo === 'escuro' ? ' apoio__cx--escuro' : '';
     const corpo = `
       <span class="apoio__cx${placa}"${cor}>${dentro}</span>
-      <span class="apoio__x">${tx(i.x, lingua)}</span>`;
+      ${tx(i.x, lingua) ? `<span class="apoio__x">${tx(i.x, lingua)}</span>` : ''}`;
     return i.url
       ? `<a class="apoio" href="${i.url}" target="_blank" rel="noopener" data-sem-seta data-mag>${corpo}</a>`
       : `<div class="apoio">${corpo}</div>`;
@@ -137,49 +141,18 @@ export async function apoios(cx, lingua = 'pt') {
   cx.innerHTML = grupos.map((g) => {
     /* Um grupo de fotografias respira de outra maneira: cartões maiores, menos
        por linha. Basta um item com fotografia para o grupo mudar de forma. */
-    const comFoto = g.itens.some((i) => i.foto) ? ' apoios__l--campos' : '';
-
-    /* Um grupo pode pedir a forma de lista em vez da parede de placas.
-     *
-     * Uma placa existe para segurar um logótipo — é isso que ela é. Sem
-     * logótipo, uma placa é uma caixa creme com um nome ao meio, e cinco delas
-     * seguidas são cinco caixas a fingir que são marcas. Em lista, o nome é o
-     * nome, a seta diz que se pode ir lá ver, e cinco cabem no espaço de uma.
-     * `forma: "linhas"` no data/apoios.json escolhe. */
-    if (g.forma === 'linhas') {
-      /* Com logótipo, o logótipo É o nome: as cinco marcas escrevem o próprio
-         nome no logótipo, e pô-lo ao lado do nome em texto era ler «WellPutt
-         WellPutt». O nome verdadeiro fica no `alt`, que é onde um leitor de
-         ecrã o procura. Os ficheiros são monocromáticos, pintados na tinta da
-         casa — cinco identidades gráficas em cinco linhas seguidas eram um
-         mercado; na mesma cor, são uma lista. */
-      const linha = (i) => {
-        const corpo = `${i.logo
-          ? `<img class="marcas__m" src="/img/logos/${i.logo}" alt="${i.nome}" loading="lazy" decoding="async" data-credito-feito="1" />`
-          : `<span class="marcas__n">${i.nome}</span>`}
-          ${tx(i.x, lingua) ? `<span class="marcas__x">${tx(i.x, lingua)}</span>` : ''}
-          ${i.url ? '<span class="marcas__s" aria-hidden="true">↗</span>' : ''}`;
-        return i.url
-          ? `<li><a class="marca-l" href="${i.url}" target="_blank" rel="noopener" data-sem-seta data-mag>${corpo}</a></li>`
-          : `<li><span class="marca-l">${corpo}</span></li>`;
-      };
-      return `
-    <section class="apoios__g">
-      <div class="apoios__cab">
-        <p class="rot rot--so">${tx(g.t, lingua)}</p>
-        ${tx(g.x, lingua) ? `<p class="apoios__x">${tx(g.x, lingua)}</p>` : ''}
-      </div>
-      <ul class="marcas">${g.itens.map(linha).join('')}</ul>
-    </section>`;
-    }
+    /* Só os campos passam de lado no telemóvel: são fotografias. Os logótipos
+       ficam todos à vista, porque um parceiro fora do ecrã é um parceiro que
+       não se vê. */
+    const comFoto = g.itens.some((i) => i.foto) ? ' faixa apoios__l--campos' : '';
 
     return `
-    <section class="apoios__g${g.destaque ? ' apoios__g--destaque' : ''}">
+    <section class="apoios__g apoios__g--${g.id}${g.destaque ? ' apoios__g--destaque' : ''}">
       <div class="apoios__cab">
         <p class="rot rot--so">${tx(g.t, lingua)}</p>
         ${tx(g.x, lingua) ? `<p class="apoios__x">${tx(g.x, lingua)}</p>` : ''}
       </div>
-      <div class="apoios__l faixa${comFoto}">${g.itens.map(cartao).join('')}</div>
+      <div class="apoios__l${comFoto}">${g.itens.map(cartao).join('')}</div>
     </section>`;
   }).join('');
 

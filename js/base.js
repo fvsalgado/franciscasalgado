@@ -5,7 +5,7 @@
 import { nav, rodape, tema } from './casca.js';
 import { creditos } from './creditos.js';
 import { cursor, partirTitulos, rolagem, observar, reduzido } from './movimento.js';
-import { lingua, convidarLingua } from './i18n.js';
+import { lingua } from './i18n.js';
 import { cookies } from './cookies.js';
 import { canais } from './conteudo.js';
 
@@ -49,11 +49,6 @@ document.documentElement.classList.add('js');
 export function iniciar(pintar) {
   tema();
   const l = lingua();
-  /* A ordem destes dois importa e já esteve trocada: o convite de língua
-     primeiro, o pedido de consentimento a seguir. Ver o comentário em
-     js/i18n.js — quem chega em inglês escolhia a língua depois de já lhe
-     terem pedido a decisão mais séria da página em português. */
-  convidarLingua();
   cookies(l);
 
   const repintar = async (l) => {

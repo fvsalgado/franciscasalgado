@@ -35,15 +35,25 @@
    "en": "Portuguese Golf Federation",
    "_origem": "logótipo oficial"
   },
-  "fundacao-desporto.webp": {
+  "fundacao-desporto.svg": {
    "pt": "Fundação do Desporto",
    "en": "Fundação do Desporto",
-   "_origem": "logótipo oficial"
+   "_origem": "versão principal da identidade em vigor (2022), do PDF oficial em https://fundacaodesporto.pt/identidade-grafica/ (LOGO_FdD_PRINCIPAL_PT.pdf), convertida para SVG, com as cores HEX do manual de normas"
   },
-  "puma-golf.webp": {
+  "puma-golf.svg": {
    "pt": "Puma Golf",
    "en": "Puma Golf",
-   "_origem": "logótipo da marca"
+   "_origem": "vetorização do logótipo da marca que já cá estava (440 × 165). Não encontrámos o SVG oficial em aberto; se a marca o enviar, troca-se"
+  },
+  "oakley-meta.svg": {
+   "pt": "Oakley Meta",
+   "en": "Oakley Meta",
+   "_origem": "composição Oakley | Meta a uma cor, nas medidas da imagem oficial da sala de imprensa da Meta (about.fb.com, junho de 2025, Oakley-x-Meta_Social-Share.jpg). Desenho da Oakley: worldvectorlogo.com; da Meta: Wikimedia Commons"
+  },
+  "bushnell-golf.svg": {
+   "pt": "Bushnell Golf",
+   "en": "Bushnell Golf",
+   "_origem": "SVG oficial do sítio da Revelyst, dona da marca (revelyst.com, outdoor-brands/bushnell_golf.svg), que o publica a branco; aqui nas cores da versão para fundo claro (#1B222B e #FE5000)"
   },
   "cobra-golf.svg": {
    "pt": "Cobra Golf",
@@ -58,27 +68,27 @@
   "upgame.webp": {
    "pt": "UpGame",
    "en": "UpGame",
-   "_origem": "logótipo oficial, do próprio sítio (upgame-cdn.s3.ap-south-1.amazonaws.com/upgame-main-website/logos/upgame-logo.webp) — recortado e pintado na tinta da casa, como os restantes apoios tecnológicos"
+   "_origem": "logótipo oficial, do próprio sítio (upgame.app, logo-dark.png), nas cores da marca. Só publicam a versão para fundo escuro, por isso a placa leva o azul que eles próprios usam (#2C315D)"
   },
   "wellputt.webp": {
    "pt": "WellPutt",
    "en": "WellPutt",
-   "_origem": "logótipo oficial, do próprio sítio (wellputt.com/us/img/wellputt-europe-logo-1629289765.jpg, branco sobre transparente) — pintado na tinta da casa"
+   "_origem": "logótipo oficial, do próprio sítio (wellputt.com/us/img/wellputt-europe-logo-1629289765.jpg), a branco. Só publicam a versão para fundo escuro, por isso a placa é preta, como o cabeçalho deles"
   },
   "vertex-golf.webp": {
    "pt": "Vertex Golf",
    "en": "Vertex Golf",
-   "_origem": "logótipo oficial, do próprio sítio (vertex-golf.com/wp-content/uploads/2021/05/VTLOGO-e1620568521402.png, branco sobre transparente) — pintado na tinta da casa. Atenção: o tutor escreveu «GolfVertex», mas golfvertex.com é um sítio de artigos sem relação com golfe; a marca do sensor de putting chama-se Vertex Golf e vive em vertex-golf.com — o logótipo escreve «VERTEX GOLF»"
+   "_origem": "logótipo oficial a preto, do próprio sítio (vertex-golf.com/wp-content/uploads/2022/10/Vertex-h-logo.png), com o branco à volta retirado. Atenção: o tutor escreveu «GolfVertex», mas golfvertex.com é um sítio de artigos sem relação com golfe; a marca do sensor de putting chama-se Vertex Golf e vive em vertex-golf.com"
   },
-  "hole19.webp": {
+  "hole19.svg": {
    "pt": "Hole19",
    "en": "Hole19",
-   "_origem": "logótipo oficial, do próprio sítio (hole19golf.com/packs/static/components/stories/assets/logo-*.svg) — rasterizado e pintado na tinta da casa"
+   "_origem": "SVG oficial, do próprio sítio (hole19golf.com/packs/static/components/stories/assets/logo-*.svg), nas cores da marca"
   },
-  "hackmotion.webp": {
+  "hackmotion.svg": {
    "pt": "HackMotion",
    "en": "HackMotion",
-   "_origem": "logótipo oficial, SVG do cabeçalho do próprio sítio (hackmotion.com) — rasterizado e pintado na tinta da casa"
+   "_origem": "SVG oficial do cabeçalho do próprio sítio (hackmotion.com), no azul da marca (--color-blue, #5773ff)"
   },
   "quinta-do-peru.webp": {
    "pt": "",
@@ -173,7 +183,7 @@
   "the-stack.webp": {
    "pt": "The Stack",
    "en": "The Stack",
-   "_origem": "logótipo oficial do próprio sítio (thestacksystem.com, stack-classic-logo-black.png) — pintado na tinta da casa como os restantes apoios tecnológicos"
+   "_origem": "logótipo oficial a preto, do próprio sítio (thestacksystem.com, stack-classic-logo-black.png)"
   },
   "praia-del-rey-9.webp": {
    "pt": "",
@@ -219,6 +229,16 @@
    "pt": "",
    "en": "",
    "_origem": "enviada pela família a 15 nov 2026 (a Francisca com a taça «Club Championship Senhoras Gross»); recortes para o bilhete do /fundme, o polaroide do ecrã e o retrato do cartão de apoio. Autoria por confirmar"
+  },
+  "morgado-2026-trofeu.webp": {
+   "pt": "Foto: Portugal Junior Tour",
+   "en": "Photo: Portugal Junior Tour",
+   "_origem": "anexo do comunicado de imprensa de 7 de dezembro de 2026, com o crédito «Portugal Junior Tour»"
+  },
+  "morgado-2026-saida.webp": {
+   "pt": "Foto: Portugal Junior Tour",
+   "en": "Photo: Portugal Junior Tour",
+   "_origem": "anexo do comunicado de imprensa de 7 de dezembro de 2026, com o crédito «Portugal Junior Tour»"
   }
  },
  "porDominio": {

@@ -128,7 +128,7 @@ export async function escadas(cx, lingua = 'pt') {
 /* ── canais e ligações ────────────────────────────────────── */
 export async function canais(lingua = 'pt') {
   const { canais: cs = [] } = await ler('canais');
-  return cs.map((c) => ({ ...c, sub: tx(c.sub, lingua) }));
+  return cs.map((c) => ({ ...c, nome: tx(c.nome, lingua), sub: tx(c.sub, lingua) }));
 }
 
 /* `tipo` separa as duas coisas que esta lista tinha à mistura: os sítios onde
@@ -265,7 +265,20 @@ export async function comunicados(cx, lingua = 'pt') {
         ${corpo(c)}
       </details>`).join('')}
     </div>` : ''}`;
+  abrirAncora();
 }
+
+/* Um endereço com a âncora de um comunicado anterior — partilhado, ou vindo de
+   uma citação mais abaixo — abre-o. O browser só salta até lá: um <details>
+   fechado fica fechado, e quem carregou na ligação via um título e mais nada. */
+function abrirAncora() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const alvo = id ? document.getElementById(id) : null;
+  if (!alvo?.matches('.com__a, .com__d')) return;
+  if (alvo.matches('details')) alvo.open = true;
+  alvo.scrollIntoView();
+}
+addEventListener('hashchange', abrirAncora);
 
 /* Cada casa que já escreveu sobre ela, com o símbolo e a ligação para o sítio.
    Era uma fila de nomes em texto: dizia o mesmo e não se via nada. Os símbolos

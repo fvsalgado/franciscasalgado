@@ -397,18 +397,37 @@ body.pronto .nome__l{transform:translateY(0);opacity:1;
 /* Só o número, de onde vem, de quando é, e a ligação à ficha. O cartão
    inteiro vive na página de resultados; aqui era a mesma coisa escrita duas
    vezes no mesmo sítio. */
-.rkbs{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+/* Quatro cartões: dois a dois, ou os quatro em fila. Com `auto-fit` havia
+   larguras a dar três e um sozinho por baixo. */
+.rkbs{display:grid;gap:1px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:1080px){.rkbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .rkb{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;
      padding:clamp(1.4rem,3vw,2.1rem);background:rgba(255,255,255,.045);
      box-shadow:0 0 0 1px rgba(255,255,255,.12);
      transition:background-color .45s var(--curva)}
 .rkb:hover{background:rgba(255,255,255,.09)}
 .rkb__r{font-size:.63rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:#8FD9AE}
-.rkb--europeu .rkb__r{color:#E4C36A}
+.rkb--europeu .rkb__r,.rkb--volta .rkb__r{color:#E4C36A}
 .rkb__n{font-family:var(--display);font-weight:300;font-variation-settings:'opsz' 144;
         font-size:clamp(3.4rem,8vw,5.6rem);line-height:.95;letter-spacing:-.035em;color:#FFF;
         margin-block:.1em -.02em}
 .rkb__n sup{font-size:.3em;vertical-align:.9em;margin-left:.06em}
+/* o resultado face ao par, ao lado das pancadas: acompanha, não compete */
+.rkb__p{font-family:var(--corpo);font-weight:500;font-size:.34em;margin-left:.4em;
+        letter-spacing:0;color:rgba(255,255,255,.8)}
+/* O «+» do handicap. A Fraunces em corpo grande desenha os sinais a um fio de
+   cabelo, e sem o sinal o número diz o contrário: leva o corte de texto, que
+   é mais grosso. */
+.sinal{font-variation-settings:'opsz' 14;font-weight:500;margin-right:.03em}
+@media (min-width:1080px){.rkb__n{font-size:clamp(3.4rem,5.2vw,5rem)}}
+@media (max-width:560px){
+  .rkb{padding:1.15rem 1rem 1.1rem}
+  .rkb__r{font-size:.58rem;letter-spacing:.12em;padding-right:1.1rem;line-height:1.35;min-height:2.7em}
+  .rkb__n{font-size:clamp(2.5rem,12.5vw,3.2rem)}
+  .rkb__x{font-size:.78rem;line-height:1.4}
+  .rkb__e{margin-top:auto;padding-top:.7rem;letter-spacing:.1em;line-height:1.5}
+  .rkb__s{top:1.05rem;right:.9rem}
+}
 .rkb__x{font-size:.86rem;color:rgba(255,255,255,.72)}
 .rkb__e{margin-top:.7rem;font-size:.58rem;font-weight:700;text-transform:uppercase;
         letter-spacing:.14em;color:rgba(255,255,255,.45)}
@@ -542,6 +561,11 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
              color:var(--relva);transition:color .4s var(--curva)}
 .prova__a{display:flex;align-items:center;gap:.6rem;justify-content:flex-end;flex-wrap:wrap}
 .prova__f{margin:.5rem 0 0;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.13em}
+.prova__f{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem}
+.prova__f span{color:var(--tinta-fraca);transition:color .4s var(--curva)}
+/* as voltas, só na prova que as pede (`marcador`) */
+.prova__m{margin:.3rem 0 0;font-size:.9rem;font-weight:700;color:var(--tinta);transition:color .4s var(--curva)}
+.prova.tocada .prova__m,.prova.tocada .prova__f span{color:color-mix(in srgb,var(--papel) 88%,transparent)}
 .prova__f a{color:var(--relva);border-bottom:1px solid transparent;transition:border-color .3s var(--curva)}
 .prova__f a:hover{border-bottom-color:var(--relva)}
 .prova.tocada .prova__f a{color:color-mix(in srgb,var(--papel) 88%,transparent)}
@@ -759,6 +783,14 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
 .com__dd{font-size:.72rem;color:var(--tinta-fraca);white-space:nowrap}
 .com__dt{font-weight:700}
 .com__d[open]{padding-bottom:2rem}
+/* a seta que diz que a linha se abre, igual à das épocas */
+.com__d summary{list-style:none;position:relative;padding-right:2rem}
+.com__d summary::-webkit-details-marker{display:none}
+.com__d summary::after{content:"";position:absolute;right:.35rem;top:1.25rem;width:.5rem;height:.5rem;
+                       border-right:2px solid var(--tinta-fraca);border-bottom:2px solid var(--tinta-fraca);
+                       transform:rotate(45deg);transition:transform .35s var(--curva),border-color .3s var(--curva)}
+.com__d[open] summary::after{transform:translateY(.25rem) rotate(225deg)}
+@media (hover:hover){.com__d summary:hover::after{border-color:var(--relva)}}
 
 .dizem{display:grid;gap:clamp(2rem,5vw,4rem)}
 @media (min-width:900px){.dizem{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
@@ -955,7 +987,7 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
 .apoios__l{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr))}
 
 /* ── os principais ──────────────────────────────────────── */
-/* Três marcas em contrato — os tacos, a roupa, a bolsa — e depois tudo o
+/* Cinco parceiros principais, e depois tudo o
    resto. Na mesma parede das ferramentas de treino e dos campos, liam-se como
    mais três placas iguais às outras doze: a página tratava por igual o que não
    é igual.
@@ -967,17 +999,34 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
 .apoios__g--destaque .apoios__cab{align-items:center;text-align:center;
                                   margin-bottom:clamp(1.3rem,3vw,2rem)}
 .apoios__g--destaque .rot{color:var(--relva)}
-.apoios__g--destaque .apoios__l{gap:clamp(.9rem,2vw,1.6rem);
-                                grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+/* Cinco cartões do mesmo tamanho, sempre. Uma coluna no telemóvel; a partir
+   daí três e dois, com os dois de baixo ao centro; e os cinco em fila quando
+   cabem. Flex e não grelha por causa da segunda fila: numa grelha ficava
+   encostada à esquerda. */
+.apoios__g--destaque .apoios__l{--vao:clamp(.9rem,1.6vw,1.4rem);--n:1;
+                                display:flex;flex-wrap:wrap;justify-content:center;gap:var(--vao)}
+@media (min-width:640px){.apoios__g--destaque .apoios__l{--n:3}}
+@media (min-width:1080px){.apoios__g--destaque .apoios__l{--n:5}}
+.apoios__g--destaque .apoio{flex:0 0 calc((100% - (var(--n) - 1) * var(--vao)) / var(--n) - .05px);min-width:0}
 /* Dentro do painel os cartões deixam de ter caixa: a placa branca do logótipo
    já é a peça, e uma moldura dentro de outra moldura era ruído. */
 .apoios__g--destaque .apoio,
 .sec--fundo .apoios__g--destaque .apoio{background:transparent;box-shadow:none;
                                         padding:.4rem .4rem .2rem;gap:.75rem}
 .apoios__g--destaque .apoio:hover{background:transparent}
-.apoios__g--destaque .apoio__cx{width:min(100%,300px);height:clamp(6.4rem,16vw,8.6rem);
-                                padding:1rem 1.15rem}
-.apoios__g--destaque .apoio__n{font-size:1.25rem}
+/* A placa tem proporção fixa: a largura de cada logótipo é uma percentagem
+   dela (`larg`, em data/apoios.json), e assim o acerto feito à vista vale em
+   qualquer ecrã. */
+.apoios__g--destaque .apoio__cx{width:min(100%,320px);height:auto;aspect-ratio:5/3;padding:0}
+.apoios__g--destaque .apoio__n{font-size:clamp(1.35rem,2vw,1.6rem);padding-inline:.6rem}
+
+/* As ferramentas de treino. Eram uma lista de logótipos à altura de uma linha
+   de texto, pintados na tinta da casa; agora cada marca tem a sua placa e as
+   suas cores. Seis: dois a dois, três a três, ou todos em fila. */
+.apoios__g--tecnologia .apoios__l{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:640px){.apoios__g--tecnologia .apoios__l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.apoios__g--tecnologia .apoio{padding:clamp(.7rem,1.6vw,1.1rem)}
+.apoios__g--tecnologia .apoio__cx{width:100%;height:auto;aspect-ratio:2/1;padding:0}
 .apoios__g--destaque .apoio__x{font-size:.72rem;color:var(--tinta)}
 .apoio{background:var(--papel);box-shadow:0 0 0 1px var(--linha);
        padding:clamp(1.2rem,2.4vw,1.7rem);display:flex;flex-direction:column;
@@ -1041,21 +1090,14 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
           color:var(--tinta-fraca)}
 
 /* ── ligações oficiais ──────────────────────────────────── */
-/* Uma lista de marcas, para os grupos que não têm logótipo que sustente uma
-   placa. Nome, o que é, e uma seta a dizer que se pode ir lá ver. */
+/* Uma lista de nomes, com o que cada um faz e uma seta a dizer que se pode ir
+   lá ver. Serve a equipa técnica. */
 .marcas{list-style:none;margin:0;padding:0;display:grid;gap:1px;
         grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .marca-l{display:flex;align-items:center;gap:.7rem;padding:.95rem 1.1rem;
          background:var(--papel);box-shadow:0 0 0 1px var(--linha);
          transition:background-color .35s var(--curva),color .35s var(--curva)}
 @media (hover:hover){.marca-l:hover{background:var(--relva-clara)}}
-/* O logótipo em vez do nome, à altura de uma linha de texto. Os ficheiros
-   estão pintados na tinta clara (#12281E); no tema escuro inverte-se e
-   dessatura-se — a inversão de um verde-escuro dava um rosa-claro, e o
-   grayscale a seguir devolve-o a um cinza-claro que lê como o texto lê. */
-.marcas__m{height:1.35rem;width:auto;max-width:min(52vw,12rem);object-fit:contain;
-           object-position:left center;display:block}
-html[data-tema="escuro"] .marcas__m{filter:invert(1) grayscale(1)}
 /* A cara na linha da equipa: redonda, pequena, com as iniciais quando não há
    retrato autorizado. */
 /* Uma lista de pessoas não cabe onde cabe uma de logótipos: com a cara maior,
@@ -1116,18 +1158,6 @@ html[data-tema="escuro"] .marcas__m{filter:invert(1) grayscale(1)}
          scrollbar-width:none;grid-template-columns:none}
   .faixa::-webkit-scrollbar{display:none}
   .faixa > *{flex:0 0 min(76vw,300px);scroll-snap-align:center;margin:0}
-  /* Um cartão de apoio é um nome ou um logótipo — não precisa da largura de uma
-     fotografia, e mais estreito vêem-se dois de cada vez, que é o que faz uma
-     parede de apoios ler-se como parede. Os campos ficam largos: esses têm
-     fotografia. */
-  .apoios__l.faixa:not(.apoios__l--campos) > *{flex-basis:min(52vw,210px)}
-  /* Os patrocinadores principais não deslizam: a Fundação do Desporto ficava
-     escondida à direita, atrás de um gesto que nada pedia. Cobra e Puma a
-     par, a Fundação por baixo, à largura das duas — tudo à vista. */
-  .apoios__g--destaque .apoios__l.faixa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:.6rem;margin:0;padding:0;overflow:visible}
-  .apoios__g--destaque .apoios__l.faixa > *{flex:none}
-  .apoios__g--destaque .apoios__l.faixa > :nth-child(3){grid-column:1/-1}
   /* As grelhas declaradas DEPOIS deste bloco — .escadas na secção das formas
      de apoio, .ig__g no Instagram — ganhavam-lhe ao `.faixa` por virem mais
      abaixo no ficheiro, com a mesma especificidade. O resultado era o pior
@@ -1499,7 +1529,7 @@ html[data-tema="escuro"] .marcas__m{filter:invert(1) grayscale(1)}
    nunca parte o endereço a meio, porque a fonte de display encolhe antes
    disso. */
 .ct-vias{display:grid;gap:1px;align-content:start}
-@media (min-width:720px){.ct-vias{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){.ct-vias{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .via{display:flex;align-items:center;gap:.85rem;min-width:0;
      padding:1rem 1.15rem;background:var(--papel);
      box-shadow:0 0 0 1px var(--linha);
@@ -1507,10 +1537,13 @@ html[data-tema="escuro"] .marcas__m{filter:invert(1) grayscale(1)}
 .via:hover{background:var(--relva-clara)}
 .via--email{--cor:#1B6B47}
 .via--ig{--cor:#8A3A52}
+.via--in{--cor:#0A66C2}
+html[data-tema="escuro"] .via--in{--cor:#70B5F9}
 .via__i{flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;
         border-radius:50%;border:1px solid var(--linha);color:var(--cor);
         transition:background-color .35s var(--curva),color .35s var(--curva),border-color .35s var(--curva)}
 .via:hover .via__i{background:var(--cor);border-color:var(--cor);color:#fff}
+html[data-tema="escuro"] .via--in:hover .via__i{color:#091411}
 .via__t{display:grid;gap:.12rem;min-width:0}
 .via__r{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:var(--cor)}
 .via__n{font-family:var(--display);font-weight:400;font-variation-settings:'opsz' 32;
@@ -1763,10 +1796,18 @@ html[data-tema="escuro"] .marcas__m{filter:invert(1) grayscale(1)}
 @media (min-width:860px){.quem{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
 .qu__x{max-width:58ch;margin:.9rem 0 0}
 
-.ult{display:flex;flex-direction:column;gap:.55rem;padding:clamp(1.2rem,2.6vw,1.6rem);
-     background:var(--papel);border-radius:6px;box-shadow:0 0 0 1px var(--linha);
+.ult{background:var(--papel);border-radius:6px;box-shadow:0 0 0 1px var(--linha);
      transition:box-shadow .4s var(--curva),background-color .4s var(--curva)}
 @media (hover:hover){.ult:hover{box-shadow:0 0 0 1px var(--relva)}}
+.ult [hidden]{display:none}
+.ult__a{display:flex;flex-direction:column;gap:.55rem;padding:clamp(1.2rem,2.6vw,1.6rem)}
+/* O comunicado da prova, quando o há: uma segunda ligação, na mesma caixa. */
+.ult__c{display:flex;align-items:center;gap:.45rem;
+        padding:.85rem clamp(1.2rem,2.6vw,1.6rem);border-top:1px solid var(--linha);
+        font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--relva)}
+.ult__c i{font-style:normal;transition:transform .35s var(--curva)}
+@media (hover:hover){.ult__c:hover i{transform:translateX(3px)}}
+.ult__v{font-size:.92rem;font-weight:700;color:var(--tinta-fraca)}
 .ult__r{display:inline-flex;align-items:center;gap:.5rem;
         font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em;
         color:var(--tinta-fraca)}
@@ -1776,7 +1817,7 @@ html[data-tema="escuro"] .marcas__m{filter:invert(1) grayscale(1)}
 .ult__s{margin-top:.35rem;font-size:.68rem;font-weight:800;text-transform:uppercase;
         letter-spacing:.14em;color:var(--relva);display:inline-flex;align-items:center;gap:.45rem}
 .ult__s i{font-style:normal;transition:transform .35s var(--curva)}
-@media (hover:hover){.ult:hover .ult__s i{transform:translateX(3px)}}
+@media (hover:hover){.ult__a:hover .ult__s i{transform:translateX(3px)}}
 
 /* «Saiu em» numa fila só, por baixo da citação, em vez de numa coluna ao lado */
 .saiu--fila{margin-top:clamp(2.4rem,5vw,3.6rem);display:flex;flex-direction:column;

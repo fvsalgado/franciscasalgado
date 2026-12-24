@@ -119,6 +119,32 @@ function selos(p, lingua) {
 
 const tx = (v, lingua) => (typeof v === 'string' ? v : v?.[lingua] || v?.pt || '');
 
+/* ── o que conta como vitória e como pódio ────────────────────
+ *
+ * Ganhar o ranking de um circuito é um feito e aparece na época em que
+ * aconteceu, mas não é uma prova: é a soma de várias, e as que ganhou já estão
+ * contadas uma a uma. Uma entrada com `ranking: true` fica fora das duas
+ * contagens. O scripts/vigia.mjs usa a mesma régua para o número da ficha. */
+const ganhou = (p) => p.pos === 1 && !p.ranking;
+const noPodio = (p) => p.pos != null && p.pos <= 3 && !p.ranking;
+
+/* ── as voltas de uma prova, quando valem a pena ──────────────
+ *
+ * As voltas saíram da lista (ver acima) e continuam fora dela. Uma prova com
+ * `marcador: true` é a exceção: aquela em que as voltas são a notícia. O sinal
+ * é o «−» tipográfico, da largura do «+», e não o hífen. */
+export function marcador(p, lingua = 'pt') {
+  if (!p?.marcador || !p.voltas?.length) return '';
+  const par = p.par == null ? ''
+    : p.par === 0 ? (lingua === 'en' ? ' (level par)' : ' (par)')
+      : ` (${p.par < 0 ? '−' : '+'}${Math.abs(p.par)})`;
+  return `${p.voltas.join('-')} · ${p.total ?? p.voltas.reduce((a, b) => a + b, 0)}${par}`;
+}
+
+/* O comunicado de uma prova, pela âncora dele na página de imprensa. */
+export const comunicadoDe = (p, lingua = 'pt') => (p?.comunicado
+  ? `${lingua === 'en' ? '/en' : ''}/imprensa.html#${p.comunicado}` : '');
+
 /* ── uma prova ────────────────────────────────────────────── */
 
 /* Uma prova é a data, o nome, onde foi e em que lugar ficou. Mais nada.
@@ -133,9 +159,17 @@ function linhaProva(p, lingua, { comNota = false } = {}) {
   /* De onde veio este resultado. É a única linha que fica além do essencial, e
      fica porque é ela que faz a diferença entre uma afirmação e uma afirmação
      que alguém pode ir verificar — que é a razão de ser deste sítio. */
-  const fonte = comNota && p.fonte?.url
-    ? `<p class="prova__f"><a href="${p.fonte.url}" target="_blank" rel="noopener" data-mag>${
-        lingua === 'en' ? 'Source' : 'Fonte'}: ${p.fonte.nome}</a></p>` : '';
+  const en = lingua === 'en';
+  const origem = `${en ? 'Source' : 'Fonte'}: ${tx(p.fonte?.nome, lingua)}`;
+  /* Uma fonte sem endereço público — o scoring da federação, que só abre com
+     sessão — diz-se na mesma, em texto. Sem ligação, mas dita. */
+  const fonte = !comNota || !p.fonte?.nome ? ''
+    : p.fonte.url
+      ? `<a href="${p.fonte.url}" target="_blank" rel="noopener" data-mag>${origem}</a>`
+      : `<span>${origem}</span>`;
+  const comunicado = comNota && p.comunicado
+    ? `<a href="${comunicadoDe(p, lingua)}" data-mag>${en ? 'Press release' : 'Comunicado'}</a>` : '';
+  const voltas = comNota ? marcador(p, lingua) : '';
 
   return `
     <article class="prova" data-ano="${p.ano}" data-id="${p.id}">
@@ -144,7 +178,8 @@ function linhaProva(p, lingua, { comNota = false } = {}) {
         <span class="prova__data num">${dataCurta(p, lingua)}${p.escalao ? ` · ${tx(p.escalao, lingua)}` : ''}</span>
         <h3 class="prova__t">${tx(p.torneio, lingua)}</h3>
         ${local ? `<p class="prova__l">${local}</p>` : ''}
-        ${fonte}
+        ${voltas ? `<p class="prova__m num">${voltas}</p>` : ''}
+        ${comunicado || fonte ? `<p class="prova__f">${[comunicado, fonte].filter(Boolean).join(' ')}</p>` : ''}
       </div>
       <div class="prova__a">
         ${especial}
@@ -248,7 +283,7 @@ export async function contagens(cx, lingua = 'pt') {
        a palavra não cabe inteira, e sem ele o browser partia-a onde calhava. */
     { n: provas.filter((p) => p.pais && p.pais !== 'PT').length,
       r: en ? 'International events' : 'Internacionali­zações' },
-    { n: provas.filter((p) => p.pos === 1).length,
+    { n: provas.filter(ganhou).length,
       r: en ? 'Wins' : 'Vitórias' },
   ].filter((l) => l.n);
 
@@ -273,8 +308,8 @@ export async function porEpoca(cx, filtrosCx, lingua = 'pt') {
 
   const FILTROS = [
     { chave: 'tudo', pt: 'Tudo', en: 'Everything', teste: () => true },
-    { chave: 'titulo', pt: 'Vitórias', en: 'Wins', teste: (p) => p.pos === 1 },
-    { chave: 'podio', pt: 'Pódios', en: 'Podiums', teste: (p) => p.pos != null && p.pos <= 3 },
+    { chave: 'titulo', pt: 'Vitórias', en: 'Wins', teste: ganhou },
+    { chave: 'podio', pt: 'Pódios', en: 'Podiums', teste: noPodio },
     { chave: 'wagr', pt: 'Ranking mundial', en: 'World ranking', teste: (p) => p.selos?.includes('wagr') },
     { chave: 'selecao', pt: 'Seleção', en: 'National team', teste: (p) => p.selos?.includes('selecao') },
   ];
@@ -302,8 +337,8 @@ export async function porEpoca(cx, filtrosCx, lingua = 'pt') {
 
     cx.innerHTML = anos.map((ano) => {
       const doAno = visiveis.filter((p) => p.ano === ano);
-      const vitorias = doAno.filter((p) => p.pos === 1).length;
-      const podios = doAno.filter((p) => p.pos != null && p.pos <= 3).length;
+      const vitorias = doAno.filter(ganhou).length;
+      const podios = doAno.filter(noPodio).length;
 
       /* O relato, os destaques e a imprensa do ano só aparecem sem filtro
          posto. Com «Vitórias» escolhido, a lista mostra três provas e seria
@@ -371,7 +406,9 @@ export async function porEpoca(cx, filtrosCx, lingua = 'pt') {
         .map((p) => `<li><b>${nome(p)}</b></li>`);
       const vices = doAno.filter((p) => p.nacional === 'vice')
         .map((p) => `<li>${nome(p)}</li>`);
-      const ganhas = doAno.filter((p) => p.pos === 1 && p.nacional !== 'campea')
+      const ganhas = doAno.filter((p) => ganhou(p) && p.nacional !== 'campea')
+        .map((p) => `<li><b>${nome(p)}</b></li>`);
+      const rankings = doAno.filter((p) => p.ranking)
         .map((p) => `<li><b>${nome(p)}</b></li>`);
       const caps = doAno.filter((p) => p.selos?.includes('selecao'))
         .map((p) => `<li>${nome(p)}${onde(p) ? ` <span class="dest__o">${onde(p)}</span>` : ''}</li>`);
@@ -379,6 +416,7 @@ export async function porEpoca(cx, filtrosCx, lingua = 'pt') {
       const destaques = inteira ? [
         destaque(en ? 'National champion' : 'Campeã nacional', titulos),
         destaque(en ? 'Wins' : 'Vitórias', ganhas),
+        destaque(en ? 'Season ranking' : 'Ranking da época', rankings),
         destaque(en ? 'National runner-up' : 'Vice-campeã nacional', vices),
         destaque(en ? 'For Portugal' : 'Ao serviço da Seleção', caps),
       ].join('') : '';
@@ -442,7 +480,7 @@ export async function porEpoca(cx, filtrosCx, lingua = 'pt') {
 export async function palmares(cx, lingua = 'pt') {
   if (!cx) return;
   const { provas = [] } = await carregar();
-  const titulos = provas.filter((p) => p.pos === 1);
+  const titulos = provas.filter(ganhou);
   if (!titulos.length) { cx.innerHTML = ''; return; }
 
   cx.className = 'palm';

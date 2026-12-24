@@ -40,6 +40,8 @@ const T = {
     aovivo: 'Em direto',
     guardado: 'Instantâneo',
     falha: 'Não foi possível ler esta classificação agora.',
+    hcp: 'Handicap', hcp_sub: 'Índice WHS, FPG',
+    volta: 'Melhor volta de sempre', ler: 'Ler o comunicado',
   },
   en: {
     mundial: 'World Amateur Golf Ranking',
@@ -63,6 +65,8 @@ const T = {
     aovivo: 'Live',
     guardado: 'Snapshot',
     falha: 'Could not read this ranking right now.',
+    hcp: 'Handicap', hcp_sub: 'WHS index, FPG',
+    volta: 'Best round ever', ler: 'Read the press release',
   },
 };
 
@@ -105,6 +109,25 @@ export async function buscar(rota, instantaneo, valida = (d) => d?.posicao != nu
   } catch (e) { console.warn(`${rota}:`, e.message); }
   return null;
 }
+
+/* ── o índice de handicap, como se escreve ────────────────────
+ *
+ * Um handicap melhor do que scratch escreve-se com «+»: o jogador dá pancadas
+ * ao campo em vez de as receber. A federação guarda-o como número negativo
+ * (−1,4), que é o que chega da API e fica nos dados; o que se mostra é «+1,4».
+ * Lido à letra, «-1,4» dizia o contrário a quem não conhece a convenção. */
+export function indice(v, lingua = 'pt') {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return '—';
+  const s = Math.abs(n).toFixed(1);
+  const sinal = n < 0 && Number(s) !== 0 ? '+' : '';
+  return `${sinal}${lingua === 'en' ? s : s.replace('.', ',')}`;
+}
+
+/* O mesmo, para dentro de um número grande: o sinal leva um traço mais grosso
+   do que a letra lhe dava. */
+export const indiceGrande = (v, lingua) => indice(v, lingua)
+  .replace('+', '<span class="sinal">+</span>');
 
 /* ── uma peça do cartão ───────────────────────────────────── */
 const ord = (lingua) => (lingua === 'en' ? '' : '.ª');
@@ -204,26 +227,45 @@ export async function rankings(cx, lingua = 'pt', { curto = false } = {}) {
 
 /* ── versão reduzida ──────────────────────────────────────── */
 async function breves(cx, lingua, t) {
-  const [m, e] = await Promise.all([
+  const [m, e, h, perfil] = await Promise.all([
     buscar('/api/wagr', '/data/wagr.json'),
     buscar('/api/egr', '/data/egr.json'),
+    buscar('/api/handicap', '/data/handicap.json', (d) => d?.handicap != null),
+    fetch('/data/perfil.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})),
   ]);
 
+  /* O lugar leva ordinal; o índice e as pancadas não são lugares, e trazem o
+     valor já escrito. */
   const um = (v, dados) => {
     if (!dados) return '';
     const { d, vivo } = dados;
     return `
       <a class="rkb rkb--${v.chave}" href="${v.url(d)}" target="_blank" rel="noopener" data-sem-seta data-mag>
         <span class="rkb__r">${v.rot}</span>
-        <span class="rkb__n num">${milhares(v.pos(d), lingua)}<sup>${ord(lingua)}</sup></span>
+        <span class="rkb__n num">${v.valor
+          ? v.valor(d) : `${milhares(v.pos(d), lingua)}<sup>${ord(lingua)}</sup>`}</span>
         <span class="rkb__x">${v.sub(d)}</span>
         <span class="rkb__e">${vivo ? t.aovivo : t.guardado} · ${dataLonga(d.atualizado, lingua)}</span>
         <span class="rkb__s" aria-hidden="true">↗</span>
       </a>`;
   };
 
+  /* A melhor volta não muda de semana para semana nem vem de uma API: está em
+     data/perfil.json, e o cartão leva ao comunicado que a conta. */
+  const melhor = perfil.melhorVolta;
+  const volta = !melhor ? '' : `
+      <a class="rkb rkb--volta" href="${lingua === 'en' ? '/en' : ''}${melhor.ir}" data-sem-seta data-mag>
+        <span class="rkb__r">${t.volta}</span>
+        <span class="rkb__n num">${melhor.v}<span class="rkb__p">(${melhor.par < 0 ? '−' : '+'}${Math.abs(melhor.par)})</span></span>
+        <span class="rkb__x">${melhor.x[lingua] || melhor.x.pt}</span>
+        <span class="rkb__e">${t.ler}</span>
+        <span class="rkb__s" aria-hidden="true">→</span>
+      </a>`;
+
   cx.className = 'rkbs';
   cx.innerHTML =
     um({ chave: 'mundial', rot: t.mundial, sub: () => t.m_sub, pos: (d) => d.posicao, url: (d) => d.perfil }, m) +
-    um({ chave: 'europeu', rot: t.europeu, sub: (d) => subEgr(d, t, lingua), pos: posEgr, url: (d) => d.ficha }, e);
+    um({ chave: 'europeu', rot: t.europeu, sub: (d) => subEgr(d, t, lingua), pos: posEgr, url: (d) => d.ficha }, e) +
+    um({ chave: 'handicap', rot: t.hcp, sub: () => t.hcp_sub, valor: (d) => indiceGrande(d.handicap, lingua), url: (d) => d.fonte }, h) +
+    volta;
 }

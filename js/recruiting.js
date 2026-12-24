@@ -11,7 +11,7 @@
  * lê-se como o que é.
  */
 
-import { buscar } from './rankings.js';
+import { buscar, indice, indiceGrande } from './rankings.js';
 import { proxima, mesAno } from './resultados.js';
 import { reduzido } from './movimento.js';
 
@@ -110,9 +110,8 @@ export async function fichaRecruiting(cx, lingua = 'pt') {
   const cartoes = [];
 
   if (h) {
-    const n = Number(h.d.handicap);
     cartoes.push(cartao({
-      v: lingua === 'en' ? n.toFixed(1) : n.toFixed(1).replace('.', ','),
+      v: indiceGrande(h.d.handicap, lingua),
       r: t.hcp, s: t.hcpS,
       /* «Confirmado a hoje» é verdade e não diz nada — a data em que fomos lá
          ver renova-se sozinha. A que informa é aquela em que o número mexeu
@@ -296,7 +295,7 @@ async function figuraHandicap(lingua = 'pt') {
   });
 
   const fim = xy[xy.length - 1].split(',');
-  const num = (n) => (lingua === 'en' ? n.toFixed(1) : n.toFixed(1).replace('.', ','));
+  const num = (n) => indice(n, lingua);
 
   /* Sem marcas, uma escala logarítmica é um desenho bonito e ilegível: não se
      sabe onde fica o 9 nem o 1. Entram as que caem dentro do que aconteceu.

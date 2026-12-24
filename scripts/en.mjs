@@ -28,16 +28,16 @@ export const EN = {
   rc_sw_txt: 'For anyone assessing technique.',
   rc_rot: 'The player',
   rc_tit: 'Class of 2027',
-  rc_txt: 'Portuguese amateur golfer, Portugal U18 national team. Five-time national champion — with a handicap brushing zero.',
+  rc_txt: 'Portuguese amateur golfer, Portugal U18 national team. Five-time national champion — with a better-than-scratch handicap.',
   rc_bt1: 'Write to Francisca',
   rc_bt2: 'See the results',
   rc_ev_rot: 'Progression',
   rc_ev_tit: 'How it has moved',
   rc_pa_rot: 'Record',
-  rc_pa_tit: 'Nineteen wins, five national titles',
+  rc_pa_tit: 'Eighteen wins, five national titles',
   rc_pa_txt: 'She plays for <strong>Vale de Janelas</strong> — Praia D\'El Rey and West Cliffs, in Óbidos — and '
-    + 'for the <strong>Portuguese women\'s amateur national team</strong>. Every event she has played, with the '
-    + 'source of each, is in <a class="lig" href="resultados.html">season by season</a>, year by year since 2018.',
+    + 'for the <strong>Portuguese women\'s amateur national team</strong>. Her confirmed results, year by year '
+    + 'since 2018, are in <a class="lig" href="resultados.html">season by season</a>, each linked to its source wherever that is public.',
   rc_ct_rot: 'Contact',
   rc_ct_tit: 'Getting in touch',
   rc_ct_txt: 'Write to <a class="lig" href="mailto:birdie@franciscasalgado.golf?subject=Francisca%20Salgado">birdie@franciscasalgado.golf</a>. Swing videos and transcripts, on request.',
@@ -55,9 +55,8 @@ export const EN = {
   /* ── página inicial ─────────────────────────────────────── */
   hero_rot: 'Amateur golfer · Portuguese national team · U18',
   hero_frase: 'From Lisbon to the courses of Europe. At seventeen, five national titles — the latest the U18 — '
-    + 'and four national runner-up finishes. She plays for the national team and has competed in eight countries.',
-  prox_r: 'Next event',
-  prox_carregar: 'Loading…',
+    + 'and four national runner-up finishes. She plays for the national team and has competed in nine countries.',
+  prox_com: 'Read the press release',
 
   qu_rot: 'Who she is',
   qu_ver: 'Season by season <i aria-hidden="true">\u2192</i>',
@@ -82,7 +81,7 @@ export const EN = {
   im_k4: 'Photographs',
   im_k5: 'Links',
   im_bio_rot: 'Short biography',
-  im_bio: '<p>Francisca Salgado is an amateur golfer from Vale de Janelas, in Óbidos, and a member of the Portuguese women\'s amateur national team. She has five national titles: U10 in 2019, U12 and the 3rd Category in 2021 and, in 2026, the Amateur Pairs — alongside Rodrigo Constantino — and the U18.</p><p>She won the first Drive Tour of 2024, at Penina, with the lowest round on her record — 70, three under par — and the GJG Algarve Juniors International later that year, and was third at the Memorial Celia Barquín, in Asturias, in 2025. In the FPG Cup she was runner-up in 2025 and again in 2026.</p><p>She has played for the national team since 2021, in eight countries — Spain, France, Belgium, Slovakia, Finland, Ireland and England as well as Portugal — including two European Young Masters, two Amundi Evian Juniors Cups and two European Ladies\' Team Championships. In 2026 she finished the English Girls\' Open in 28th. She is supported by the Fundação do Desporto.</p>',
+  im_bio: '<p>Francisca Salgado is an amateur golfer from Vale de Janelas, in Óbidos, and a member of the Portuguese women\'s amateur national team. She has five national titles: U10 in 2019, U12 and the 3rd Category in 2021 and, in 2026, the Amateur Pairs — alongside Rodrigo Constantino — and the U18.</p><p>She won the first Drive Tour event and the GJG Algarve Juniors International in 2024, and was third at the Memorial Celia Barquín, in Asturias, in 2025. In the FPG Cup she was runner-up in 2025 and again in 2026. In December 2026 she finished second at the Morgado International Junior Classic, in Portimão, on 212 (−7), with the lowest round of her career: a 67, six under par.</p><p>She has played for the national team since 2021. She has competed in nine countries — Spain, France, Belgium, Slovakia, Finland, Ireland, England and Italy as well as Portugal — including two European Young Masters, two Amundi Evian Juniors Cups and two European Ladies\' Team Championships. In 2026 she finished the English Girls\' Open in 28th. She is supported by the Fundação do Desporto.</p>',
   im_factos: 'Facts',
   im_cit_rot: 'In her own words',
   im_cit_tit: 'Quotes',
@@ -126,7 +125,7 @@ export const EN = {
   pv_1: 'Who handles the data',
   pv_1t: 'This site belongs to the golfer Francisca Salgado. For anything about personal data, or to exercise the rights below, write to <a class="lig" href="mailto:birdie@franciscasalgado.golf">birdie@franciscasalgado.golf</a> or send a direct message on Instagram.',
   pv_2: 'What is collected',
-  pv_2t: 'This site has one form only: the one for gifts to «Road to Florida», explained further down. Apart from that, nothing you write to her passes through here: an email leaves your own mail programme straight for her inbox, and a message on Instagram stays on Instagram. Otherwise, this site collects one set of data only, and only when your visit gives it cause:',
+  pv_2t: 'This site has no forms. Nothing you write to Francisca passes through here: an email leaves your own mail programme straight for her inbox, and a message on Instagram or LinkedIn stays there. This site collects one set of data only, and only if you allow it:',
   pv_2b: '<b>Usage measurement,</b> if you allow it: pages viewed, time on the page and how far down it is read, clicks, device and browser type, and where the visit came from. Your IP address is not stored.',
   pv_2c: 'Measurement is carried out by PostHog (PostHog Inc.), on this site\'s behalf, on servers in the European Union, in Frankfurt. Requests go through franciscasalgado.golf itself, and there is no session recording and no personal profile.',
   pv_3: 'What it is for',
@@ -134,7 +133,7 @@ export const EN = {
   pv_4: 'On what grounds',
   pv_4t: 'Measurement rests on consent alone, which you can give or withdraw whenever you like, through the “Cookies” button at the foot of any page. Replying to an email you send rests on the legitimate interest of answering the people who write, and, where there is a proposal, on pre-contractual steps.',
   pv_5: 'Cookies',
-  pv_5t: 'Until somebody consents, this site writes no cookie or identifier that is not essential to make it work. If you allow measurement, a random identifier is kept in your browser — in local storage, not in a cookie — so that the pages of one visit count as a single visit; withdrawing consent deletes it. Your language and theme preference stay in your own browser and never leave it.',
+  pv_5t: 'Until somebody consents, this site writes no cookie or identifier that is not essential to make it work. If you allow measurement, a random identifier is kept in your browser — in local storage, not in a cookie — so that the pages of one visit count as a single visit; withdrawing consent deletes it. Your theme preference stays in your own browser and never leaves it.',
   pv_6: 'Third-party content',
   pv_6t: 'Some pages show content hosted elsewhere — Instagram posts, for instance. Those services may set their own cookies, under their own policies.',
   pv_7: 'For how long',
@@ -143,9 +142,7 @@ export const EN = {
   pv_8t: 'You may ask for access to your data, correction, erasure, restriction or objection, and portability. You may withdraw consent at any time. If you believe your rights have not been respected, you may complain to the Portuguese data protection authority at <a class="lig" href="https://www.cnpd.pt" target="_blank" rel="noopener">cnpd.pt</a>.',
   pv_9: 'Changes',
   pv_9t: 'This policy may be updated. The version in force is always the one on this page.',
-  pv_ap: 'Gifts to «Road to Florida»',
-  pv_apt: 'People who support Francisca\'s trip at <a class="lig" href="/en/fundme">/fundme</a> pay through Stripe (Stripe Payments Europe), which handles the payment and receipt details under its own policy; this site never sees or stores your card. Only the amount travels with the gift, plus a name, a message and a photo if you add them. The name goes on the flag and the message on a postcard, on the page and on the club screen, once the family has seen them; the amount is never shown next to the name. The photo is reduced on your phone before it leaves (which also removes its location), is stored on Vercel Blob and appears with your postcard, also only once the family has seen it. By adding it, you confirm you may share it and that everyone in it agrees. You can ask us to remove the name, message or photo at any time, at birdie@franciscasalgado.golf; they come off the site when the appeal ends.',
-  pv_data: 'Last updated: November 2026.',
+  pv_data: 'Last updated: December 2026.',
 
   tm_rot: 'Terms',
   tm_tit: 'Conditions of use',
@@ -153,7 +150,7 @@ export const EN = {
   tm_1: 'Purpose',
   tm_1t: 'These conditions apply to browsing this site. By using it, you accept them. If you disagree with any of them, the remedy is simple: do not use the site.',
   tm_2: 'Content and results',
-  tm_2t: 'Results published here are taken from the official records of the Portuguese Golf Federation, the European Golf Rankings, the organising federations and the sports press, and every event names its source. Even so, placings can be corrected by the bodies that publish them: for official purposes, those bodies\' records govern, not this page.',
+  tm_2t: 'Results published here are taken from the official records of the Portuguese Golf Federation, the European Golf Rankings, the organising federations and the sports press, and name their source wherever there is one. Even so, placings can be corrected by the bodies that publish them: for official purposes, those bodies\' records govern, not this page.',
   tm_3: 'Copyright',
   tm_3t: 'The texts on this site belong to those who wrote them. Photographs belong to the photographers and to the bodies that produced them, and are credited where they appear. None of it may be reused without permission, with one exception: material identified as press material is free for journalistic publication, provided the author is credited.',
   tm_4: 'Third-party content',
@@ -162,7 +159,7 @@ export const EN = {
   tm_5t: 'The email address and Instagram are there to ask or to propose. A message sent is not a commitment by either side: there is an agreement only once there is a written agreement.',
   tm_6: 'Applicable law',
   tm_6t: 'Portuguese law applies. In a consumer dispute, you may turn to an alternative dispute resolution body, under Law 144/2015.',
-  tm_data: 'Last updated: August 2026.',
+  tm_data: 'Last updated: December 2026.',
   /* A angariação «Rumo à Florida» (/fundme). O que mexe — total, gráfico,
      mural, botão — é escrito em inglês pelo js/fundme.js; aqui fica o resto. */
   fm_rot: 'Road to Florida · Junior Orange Bowl 2027',
@@ -224,4 +221,14 @@ export const EN = {
   fm_p3r: 'Yes. Stripe emails it straight after your gift.',
   fm_p4: 'Can I give offline?',
   fm_p4r: 'Yes: at the club, on the day of the event, or by bank transfer. Write to birdie@franciscasalgado.golf.',
+
+  /* ── atributos ──────────────────────────────────────────────
+     O texto que não se vê e que se ouve: os `alt` das fotografias e os
+     `aria-label`. No HTML levam `data-t-alt` e `data-t-aria`. */
+  alt_hero: 'Francisca Salgado at the end of her swing, driver over her shoulder',
+  alt_retrato: 'Portrait of Francisca Salgado in a cap and Portuguese national team shirt',
+  alt_english: "Francisca Salgado teeing off at the English Girls' Open",
+  alt_trofeu: 'Francisca Salgado with the FPG Cup runner-up trophy, in 2025',
+  aria_kit: 'Press kit sections',
+  aria_ig: 'Recent posts',
 };

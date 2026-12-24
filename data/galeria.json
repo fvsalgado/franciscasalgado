@@ -1,6 +1,43 @@
 {
  "fotos": [
   {
+   "f": "morgado-2026-trofeu.webp",
+   "formato": "largo",
+   "ano": "2026",
+   "pos": "center 40%",
+   "original": "kit/morgado-2026-trofeu.jpg",
+   "dim": [
+    5120,
+    3413
+   ],
+   "alt": {
+    "pt": "Francisca Salgado sorridente, com o troféu de segunda classificada do Morgado International Junior Classic 2026, ao lado de um elemento do Portugal Junior Tour, com o campo ao fundo",
+    "en": "Francisca Salgado smiling with the runner-up trophy from the 2026 Morgado International Junior Classic, next to a member of the Portugal Junior Tour team, with the course behind them"
+   },
+   "l": {
+    "pt": "2.º lugar no Morgado International Junior Classic, Portimão",
+    "en": "Runner-up at the Morgado International Junior Classic, Portimão"
+   }
+  },
+  {
+   "f": "morgado-2026-saida.webp",
+   "formato": "largo",
+   "ano": "2026",
+   "original": "kit/morgado-2026-saida.jpg",
+   "dim": [
+    3480,
+    2320
+   ],
+   "alt": {
+    "pt": "Francisca Salgado no fim do swing, depois de uma saída de driver no Morgado International Junior Classic",
+    "en": "Francisca Salgado holding her finish after a drive at the Morgado International Junior Classic"
+   },
+   "l": {
+    "pt": "Morgado International Junior Classic, Portimão",
+    "en": "Morgado International Junior Classic, Portimão"
+   }
+  },
+  {
    "f": "taca-2026-trofeu.webp",
    "formato": "largo",
    "ano": "2026",

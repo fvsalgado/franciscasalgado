@@ -3,7 +3,7 @@
 import { iniciar } from './base.js';
 import { iniciarCampo } from './campo.js';
 import { reduzido } from './movimento.js';
-import { ultimas, ultimo, proxima } from './resultados.js';
+import { ultimas, ultimo, proxima, marcador, comunicadoDe } from './resultados.js';
 
 import { instagram, perfilIg } from './instagram.js';
 import { rankings } from './rankings.js';
@@ -19,8 +19,21 @@ async function proximo(lingua) {
   if (!cx) return;
   const en = lingua === 'en';
 
+  /* Por baixo do resultado, as voltas e o comunicado, quando a prova os tem.
+     A ligação ao comunicado é uma segunda ligação, ao lado da caixa e não
+     dentro dela: uma ligação não pode viver dentro de outra. */
+  const extra = (id, texto, href) => {
+    const el = $(id);
+    if (!el) return;
+    if (id === 'proxV') el.textContent = texto;
+    else if (href) el.setAttribute('href', href);
+    el.hidden = !texto;
+  };
+
   const p = await proxima(lingua);
   if (p) {
+    extra('proxV', '');
+    extra('proxC', '');
     if (rot) rot.textContent = en ? 'Next event' : 'Próxima prova';
     cx.textContent = p.texto;
     return;
@@ -31,6 +44,9 @@ async function proximo(lingua) {
   cx.textContent = u
     ? u.texto
     : (en ? 'Results coming soon' : 'Resultados em breve');
+  extra('proxV', marcador(u?.prova, lingua));
+  const c = comunicadoDe(u?.prova, lingua);
+  extra('proxC', c, c);
 }
 
 const { i18n } = iniciar(async (l) => {

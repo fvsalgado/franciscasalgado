@@ -646,7 +646,9 @@ await passo('contagens', async () => {
   const [res, imp, perfil] = await Promise.all([
     ler('data/resultados.json'), ler('data/imprensa.json'), ler('data/perfil.json'),
   ]);
-  const vitorias = res.provas.filter((p) => p.pos === 1).length;
+  /* `ranking: true` é uma classificação de época, e não uma prova ganha: a
+     mesma régua do `ganhou()` de js/resultados.js. */
+  const vitorias = res.provas.filter((p) => p.pos === 1 && !p.ranking).length;
   /* Amplitude, e não contagem de anos distintos: o rótulo diz «do primeiro
      pódio até à época que está a correr», e há anos pelo meio de que não há
      registo — 2020, por exemplo. Contar anos distintos dava 8 e dizia, sem
