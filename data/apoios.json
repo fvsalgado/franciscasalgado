@@ -30,13 +30,13 @@
     },
     {
      "nome": "Puma Golf",
-     "logo": "puma-golf.webp",
+     "logo": "puma-golf.svg",
      "url": "https://eu.puma.com/",
      "x": {
       "pt": "Vestuário",
       "en": "Apparel"
      },
-     "larg": 68
+     "larg": 65
     },
     {
      "nome": "Oakley Meta",
@@ -44,7 +44,9 @@
      "x": {
       "pt": "Óculos",
       "en": "Eyewear"
-     }
+     },
+     "logo": "oakley-meta.svg",
+     "larg": 80
     },
     {
      "nome": "Bushnell",
@@ -52,7 +54,9 @@
      "x": {
       "pt": "Medidor de distâncias",
       "en": "Rangefinder"
-     }
+     },
+     "logo": "bushnell-golf.svg",
+     "larg": 56
     }
    ]
   },

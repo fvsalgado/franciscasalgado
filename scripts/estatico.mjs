@@ -165,6 +165,12 @@ for (const arv of ['', 'en/']) {
      * gravados no ficheiro para sempre. Quem lê isto salta a animação e escreve
      * o número final; quem chega ao sítio de browser vê-a a subir. */
     await ctx.addInitScript(() => { window.__estatico = true; });
+    /* Nada de fora chega a carregar. Do que é de terceiros não se grava nada, e
+       os vídeos do Instagram, na página de parcerias, ficavam a mandar
+       telemetria: a rede não sossegava, o `networkidle` esgotava os trinta
+       segundos e a ronda inteira caía a meio, com a página inglesa ainda por
+       traduzir. */
+    await ctx.route((u) => u.hostname !== 'localhost', (r) => r.abort());
     const pag = await ctx.newPage();
 
     const erros = [];

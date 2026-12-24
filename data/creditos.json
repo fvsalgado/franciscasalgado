@@ -40,10 +40,20 @@
    "en": "Fundação do Desporto",
    "_origem": "versão principal da identidade em vigor (2022), do PDF oficial em https://fundacaodesporto.pt/identidade-grafica/ (LOGO_FdD_PRINCIPAL_PT.pdf), convertida para SVG, com as cores HEX do manual de normas"
   },
-  "puma-golf.webp": {
+  "puma-golf.svg": {
    "pt": "Puma Golf",
    "en": "Puma Golf",
-   "_origem": "logótipo da marca"
+   "_origem": "vetorização do logótipo da marca que já cá estava (440 × 165). Não encontrámos o SVG oficial em aberto; se a marca o enviar, troca-se"
+  },
+  "oakley-meta.svg": {
+   "pt": "Oakley Meta",
+   "en": "Oakley Meta",
+   "_origem": "composição Oakley | Meta a uma cor, nas medidas da imagem oficial da sala de imprensa da Meta (about.fb.com, junho de 2025, Oakley-x-Meta_Social-Share.jpg). Desenho da Oakley: worldvectorlogo.com; da Meta: Wikimedia Commons"
+  },
+  "bushnell-golf.svg": {
+   "pt": "Bushnell Golf",
+   "en": "Bushnell Golf",
+   "_origem": "SVG oficial do sítio da Revelyst, dona da marca (revelyst.com, outdoor-brands/bushnell_golf.svg), que o publica a branco; aqui nas cores da versão para fundo claro (#1B222B e #FE5000)"
   },
   "cobra-golf.svg": {
    "pt": "Cobra Golf",
@@ -219,6 +229,16 @@
    "pt": "",
    "en": "",
    "_origem": "enviada pela família a 15 nov 2026 (a Francisca com a taça «Club Championship Senhoras Gross»); recortes para o bilhete do /fundme, o polaroide do ecrã e o retrato do cartão de apoio. Autoria por confirmar"
+  },
+  "morgado-2026-trofeu.webp": {
+   "pt": "Foto: Portugal Junior Tour",
+   "en": "Photo: Portugal Junior Tour",
+   "_origem": "anexo do comunicado de imprensa de 7 de dezembro de 2026, com o crédito «Portugal Junior Tour»"
+  },
+  "morgado-2026-saida.webp": {
+   "pt": "Foto: Portugal Junior Tour",
+   "en": "Photo: Portugal Junior Tour",
+   "_origem": "anexo do comunicado de imprensa de 7 de dezembro de 2026, com o crédito «Portugal Junior Tour»"
   }
  },
  "porDominio": {
