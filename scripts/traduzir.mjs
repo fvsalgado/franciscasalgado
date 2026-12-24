@@ -48,7 +48,7 @@ const CABECALHOS = {
   'resultados.html': {
     titulo: 'Results — Francisca Salgado',
     desc: 'Francisca Salgado year by year: five national titles, twenty national-team appearances '
-      + 'and the highlights of every season, each one sourced.',
+      + 'and the highlights of every season.',
   },
   'jogadora.html': {
     titulo: 'Francisca Salgado — the player',
@@ -94,6 +94,25 @@ function traduzirCorpo(html, ficheiro) {
       return `<${etiqueta}${atributos}>${en}</${etiqueta}>`;
     },
   );
+}
+
+/* O que se ouve e não se vê: o `alt` das fotografias e o `aria-label` das
+   zonas. Um leitor de ecrã em inglês lia estes pedaços em português. A marca
+   é `data-t-alt="chave"` ou `data-t-aria="chave"`, na mesma etiqueta. */
+const ATRIBUTOS = { 'data-t-alt': 'alt', 'data-t-aria': 'aria-label' };
+
+function traduzirAtributos(html, ficheiro) {
+  return html.replace(/<\w+\b[^>]*\bdata-t-(?:alt|aria)="[\w-]+"[^>]*>/g, (todo) => {
+    let s = todo;
+    for (const [marca, atributo] of Object.entries(ATRIBUTOS)) {
+      const chave = new RegExp(`\\b${marca}="([\\w-]+)"`).exec(s)?.[1];
+      if (!chave) continue;
+      const en = EN[chave];
+      if (en === undefined) { emFalta.add(`${ficheiro}: ${chave}`); continue; }
+      s = s.replace(new RegExp(`(\\s${atributo}=")[^"]*(")`), (_, a, b) => `${a}${en.replace(/"/g, '&quot;')}${b}`);
+    }
+    return s;
+  });
 }
 
 /* O cabeçalho: canonical, og:url e as alternativas. */
@@ -151,13 +170,16 @@ function arrumarCabeca(html, ficheiro, { en }) {
    do endereço nem de nenhuma regra do servidor.
 
    Só as das páginas do sítio. O que aponta para /data/, /img/, /api/ ou para
-   fora fica como está — é comum às duas línguas. */
-const PAGINA = /^(index|resultados|jogadora|imprensa|parcerias|privacidade|termos)\.html(#[\w-]+)?$/;
+   fora fica como está — é comum às duas línguas. A barra inicial é opcional:
+   o cartão do último resultado estava escrito «/resultados.html», escapava à
+   troca, e na página inglesa levava à portuguesa. */
+const PAGINA = /^\/?((?:index|resultados|jogadora|witb|imprensa|parcerias|privacidade|termos)\.html(?:#[\w-]+)?)$/;
 
 function ligacoesInglesas(html) {
-  return html.replace(/(<a\b[^>]*\bhref=")([^"]+)(")/g, (todo, antes, alvo, depois) => (
-    PAGINA.test(alvo) ? `${antes}/en/${alvo}${depois}` : todo
-  ));
+  return html.replace(/(<a\b[^>]*\bhref=")([^"]+)(")/g, (todo, antes, alvo, depois) => {
+    const pagina = PAGINA.exec(alvo)?.[1];
+    return pagina ? `${antes}/en/${pagina}${depois}` : todo;
+  });
 }
 
 /* As páginas legais não devem ser indexadas em nenhuma das línguas — já estão
@@ -176,6 +198,7 @@ for (const f of PAGINAS) {
 
   // a inglesa nasce da portuguesa já arrumada
   let ing = traduzirCorpo(pt, f);
+  ing = traduzirAtributos(ing, f);
   ing = ligacoesInglesas(ing);
   ing = arrumarCabeca(ing, f, { en: true });
   if (LEGAIS.has(f) && !ing.includes('name="robots"')) {
@@ -184,7 +207,7 @@ for (const f of PAGINAS) {
   if (!SECO) await writeFile(new URL(`en/${f}`, RAIZ), ing);
   escritas += 1;
 
-  const marcadas = [...pt.matchAll(/\bdata-t="([\w-]+)"/g)].map((m) => m[1]);
+  const marcadas = [...pt.matchAll(/\bdata-t(?:-alt|-aria)?="([\w-]+)"/g)].map((m) => m[1]);
   const trocadas = marcadas.filter((c) => EN[c] !== undefined).length;
   console.log(`en/${f}: ${trocadas}/${marcadas.length} pedaços em inglês`);
 }
@@ -195,7 +218,7 @@ for (const f of PAGINAS) {
 const todasAsChaves = new Set();
 for (const f of PAGINAS) {
   const h = await readFile(new URL(f, RAIZ), 'utf8');
-  for (const m of h.matchAll(/\bdata-t="([\w-]+)"/g)) todasAsChaves.add(m[1]);
+  for (const m of h.matchAll(/\bdata-t(?:-alt|-aria)?="([\w-]+)"/g)) todasAsChaves.add(m[1]);
 }
 for (const c of Object.keys(EN)) if (!todasAsChaves.has(c)) semChave.add(c);
 

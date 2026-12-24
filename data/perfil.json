@@ -27,7 +27,7 @@
       }
     },
     {
-      "v": "19",
+      "v": "18",
       "r": {
         "pt": "Vitórias",
         "en": "Wins"
@@ -38,14 +38,14 @@
       }
     },
     {
-      "v": "70",
+      "v": "67",
       "r": {
         "pt": "Melhor volta",
         "en": "Lowest round"
       },
       "n": {
-        "pt": "Três abaixo do par na Penina, a fechar o 1.º Drive Tour de 2024 — cinco pancadas atrás à entrada do último dia, onze à frente no fim.",
-        "en": "Three under par at Penina, closing the first Drive Tour of 2024 — five shots behind going into the last day, eleven ahead at the end."
+        "pt": "Seis abaixo do par na segunda volta do Morgado International Junior Classic, em dezembro de 2026.",
+        "en": "Six under par in the second round of the Morgado International Junior Classic, in December 2026."
       }
     },
     {
@@ -222,8 +222,8 @@
         "en": "National U18 and Pairs champion"
       },
       "x": {
-        "pt": "Dois títulos nacionais em dois meses: os Pares Amador no Montado, com Rodrigo Constantino, e o Sub-18 na Aroeira, liderado do princípio ao fim. Pelo meio, mais uma vitória no Circuito Aquapor. E o calendário a abrir-se para fora: Penina, Guadalmina, Saint-Cloud, Slieve Russell com a Seleção, Prestbury — onde chegou a ser quinta no English Girls' Open — e Málaga. Em outubro voltou à final da Taça da FPG, em Santo Estêvão, e foi vice-campeã pelo segundo ano seguido.",
-        "en": "Two national titles in two months: the Amateur Pairs at Montado, with Rodrigo Constantino, and the U18 at Aroeira, led from start to finish. In between, another Aquapor Circuit win. And a calendar opening outwards: Penina, Guadalmina, Saint-Cloud, Slieve Russell with the national team, Prestbury — where she stood fifth at one point in the English Girls' Open — and Málaga. In October she reached the FPG Cup final again, at Santo Estêvão, and was runner-up for the second year running."
+        "pt": "Dois títulos nacionais em dois meses: os Pares Amador no Montado, com Rodrigo Constantino, e o Sub-18 na Aroeira, liderado do princípio ao fim. Pelo meio, mais uma vitória no Circuito Aquapor. E o calendário a abrir-se para fora: Penina, Guadalmina, Saint-Cloud, Slieve Russell com a Seleção, Prestbury — onde chegou a ser quinta no English Girls' Open —, Málaga e Treviso. Em outubro voltou à final da Taça da FPG, em Santo Estêvão, e foi vice-campeã pelo segundo ano seguido. E em dezembro foi segunda no Morgado International Junior Classic, com um 67, a melhor volta da carreira.",
+        "en": "Two national titles in two months: the Amateur Pairs at Montado, with Rodrigo Constantino, and the U18 at Aroeira, led from start to finish. In between, another Aquapor Circuit win. And a calendar opening outwards: Penina, Guadalmina, Saint-Cloud, Slieve Russell with the national team, Prestbury (where she stood fifth at one point in the English Girls' Open), Málaga and Treviso. In October she reached the FPG Cup final again, at Santo Estêvão, and was runner-up for the second year running. And in December she was second at the Morgado International Junior Classic, with a 67, the lowest round of her career."
       }
     }
   ],
@@ -328,14 +328,14 @@
   "apoioNumeros": [
     {
       "v": "44",
-      "ir": "/imprensa.html",
+      "ir": "/resultados.html",
       "r": {
         "pt": "Peças de imprensa",
         "en": "Press pieces"
       },
       "n": {
-        "pt": "Desde 2019, com o arquivo todo aberto nesta página.",
-        "en": "Since 2019, with the whole archive open on that page."
+        "pt": "Desde 2019, arrumadas por ano na página das épocas.",
+        "en": "Since 2019, filed by year on the season-by-season page."
       }
     },
     {
@@ -350,14 +350,14 @@
       }
     },
     {
-      "v": "5",
+      "v": "6",
       "r": {
         "pt": "Países numa época",
         "en": "Countries in one season"
       },
       "n": {
-        "pt": "Portugal, Espanha, França, Irlanda e Inglaterra, só em 2026.",
-        "en": "Portugal, Spain, France, Ireland and England, in 2026 alone."
+        "pt": "Portugal, Espanha, França, Irlanda, Inglaterra e Itália, só em 2026.",
+        "en": "Portugal, Spain, France, Ireland, England and Italy, in 2026 alone."
       }
     },
     {
@@ -429,8 +429,8 @@
         "en": "What are her best international results?"
       },
       "r": {
-        "pt": "Sexta classificada e melhor portuguesa no Campeonato Internacional da Bélgica de Sub-14, em 2023; terceira no Memorial Celia Barquín, nas Astúrias, em 2025; e 28.ª no English Girls' Open de 2026, um dos torneios Sub-18 mais fortes da Europa, onde chegou a ser quinta.",
-        "en": "Sixth, and the best Portuguese player, at the Belgian International U14 Championship in 2023; third at the Memorial Celia Barquín, in Asturias, in 2025; and 28th at the 2026 English Girls' Open, one of the strongest girls' U18 events in Europe, where she stood fifth at one point."
+        "pt": "Segunda no Morgado International Junior Classic, em 2026, com um 67 (−6), a melhor volta da carreira; sexta classificada e melhor portuguesa no Campeonato Internacional da Bélgica de Sub-14, em 2023; terceira no Memorial Celia Barquín, nas Astúrias, em 2025; e 28.ª no English Girls' Open de 2026, um dos torneios Sub-18 mais fortes da Europa, onde chegou a ser quinta.",
+        "en": "Second at the Morgado International Junior Classic in 2026, with a 67 (−6), the lowest round of her career; sixth, and the best Portuguese player, at the Belgian International U14 Championship in 2023; third at the Memorial Celia Barquín, in Asturias, in 2025; and 28th at the 2026 English Girls' Open, one of the strongest girls' U18 events in Europe, where she stood fifth at one point."
       }
     },
     {
@@ -439,8 +439,8 @@
         "en": "How do you reach her about sponsorship or press?"
       },
       "r": {
-        "pt": "Por email para birdie@franciscasalgado.golf, ou por mensagem direta no Instagram, em @francisca_salgado_. As duas vias estão no fim da página de parcerias e no rodapé de todas.",
-        "en": "By email to birdie@franciscasalgado.golf, or by direct message on Instagram, at @francisca_salgado_. Both are at the end of the partnerships page and in the footer of every page."
+        "pt": "Por email para birdie@franciscasalgado.golf, por mensagem direta no Instagram, em @francisca_salgado_, ou no LinkedIn. As três vias estão no fim da página de parcerias e no rodapé de todas.",
+        "en": "By email to birdie@franciscasalgado.golf, by direct message on Instagram, at @francisca_salgado_, or on LinkedIn. All three are at the end of the partnerships page and in the footer of every page."
       }
     }
   ],
@@ -490,5 +490,14 @@
       "url": "https://portal.fpg.pt/perfil/nelson-ribeiro-2/",
       "foto": "nelson-ribeiro.webp"
     }
-  ]
+  ],
+  "melhorVolta": {
+    "v": 67,
+    "par": -6,
+    "x": {
+      "pt": "Morgado International Junior Classic, 2026",
+      "en": "Morgado International Junior Classic, 2026"
+    },
+    "ir": "/imprensa.html#morgado-2026"
+  }
 }

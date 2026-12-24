@@ -57,7 +57,7 @@ const PAGINAS = ['index.html', 'resultados.html', 'jogadora.html', 'witb.html',
    exista numa página é ignorado sem barulho — cada página tem os seus. */
 const GUARDAR = [
   'nav', 'pe',                                        // menu e rodapé: as ligações
-  'nums', 'citacoes', 'saiuEm', 'rankings', // inicial
+  'prox', 'nums', 'citacoes', 'saiuEm', 'rankings',   // inicial
   'proximas', 'contagens', 'filtros', 'epocas', 'videos', 'notaFonte', // épocas
   'comunicado', 'factos', 'plats', 'gal',             // imprensa
   'numsApoio', 'apoios', 'escadas',                   // parcerias

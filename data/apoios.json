@@ -9,13 +9,24 @@
    },
    "itens": [
     {
+     "nome": "Fundação do Desporto",
+     "logo": "fundacao-desporto.svg",
+     "url": "https://fundacaodesporto.pt/",
+     "x": {
+      "pt": "Atleta apoiada desde 2025",
+      "en": "Supported athlete since 2025"
+     },
+     "larg": 76
+    },
+    {
      "nome": "Cobra Golf",
      "logo": "cobra-golf.svg",
      "url": "https://www.cobragolf.com/",
      "x": {
       "pt": "Tacos",
       "en": "Clubs"
-     }
+     },
+     "larg": 74
     },
     {
      "nome": "Puma Golf",
@@ -24,15 +35,23 @@
      "x": {
       "pt": "Vestuário",
       "en": "Apparel"
+     },
+     "larg": 68
+    },
+    {
+     "nome": "Oakley Meta",
+     "url": "https://www.meta.com/ai-glasses/oakley-meta/",
+     "x": {
+      "pt": "Óculos",
+      "en": "Eyewear"
      }
     },
     {
-     "nome": "Fundação do Desporto",
-     "logo": "fundacao-desporto.webp",
-     "url": "https://fundacaodesporto.pt/",
+     "nome": "Bushnell",
+     "url": "https://www.bushnellgolf.com/",
      "x": {
-      "pt": "Atleta apoiada desde 2025",
-      "en": "Supported athlete since 2025"
+      "pt": "Medidor de distâncias",
+      "en": "Rangefinder"
      }
     }
    ]
@@ -65,35 +84,42 @@
     {
      "nome": "UpGame",
      "url": "https://www.upgame.app/",
-     "logo": "upgame.webp"
+     "logo": "upgame.webp",
+     "fundo": "#2C315D",
+     "larg": 42
     },
     {
      "nome": "WellPutt",
      "url": "https://wellputt.com/",
-     "logo": "wellputt.webp"
+     "logo": "wellputt.webp",
+     "fundo": "#000000",
+     "larg": 64
     },
     {
      "nome": "Vertex Golf",
      "url": "https://vertex-golf.com/",
-     "logo": "vertex-golf.webp"
+     "logo": "vertex-golf.webp",
+     "larg": 62
     },
     {
      "nome": "Hole19",
      "url": "https://www.hole19golf.com/",
-     "logo": "hole19.webp"
+     "logo": "hole19.svg",
+     "larg": 52
     },
     {
      "nome": "HackMotion",
      "url": "https://hackmotion.com/",
-     "logo": "hackmotion.webp"
+     "logo": "hackmotion.svg",
+     "larg": 66
     },
     {
      "nome": "The Stack",
      "url": "https://thestacksystem.com/",
-     "logo": "the-stack.webp"
+     "logo": "the-stack.webp",
+     "larg": 36
     }
-   ],
-   "forma": "linhas"
+   ]
   },
   {
    "id": "campos",

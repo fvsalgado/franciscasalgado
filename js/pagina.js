@@ -57,6 +57,8 @@ const PINTAR = {
   async fundme(l) { await fundme(l); },
 
   async legal() { /* as páginas legais são só texto */ },
+
+  async erro() { /* a 404.html também */ },
 };
 
 iniciar(async (l) => { await PINTAR[qual]?.(l); });

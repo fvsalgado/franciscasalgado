@@ -162,12 +162,6 @@ export function nav(lingua = 'pt') {
      não uma consequência do que lá está. */
   alvo.classList.toggle('nav--sobre-foto', !!document.querySelector('.hero, .topo-p--escuro'));
 
-  /* Trocar de língua à mão é uma escolha: fica guardada, e o
-     reencaminhamento da primeira visita passa a respeitá-la. */
-  alvo.querySelector('#btLang')?.addEventListener('click', () => {
-    try { localStorage.setItem('fs-lingua', en ? 'pt' : 'en'); } catch { /* modo privado */ }
-  });
-
   menuMovel(alvo);
   document.dispatchEvent(new CustomEvent('fs:nav'));
 }
@@ -180,7 +174,7 @@ export function rodape(lingua = 'pt', canais = []) {
   /* Já teve quatro colunas, depois três, depois duas — contacto e páginas —
      e um botão flutuante de contacto por cima de tudo. No telemóvel o fim de
      cada página dizia «contacto» duas vezes com o menu no meio. Ficou uma
-     faixa só: os dois canais em linha, e por baixo o legal e as coordenadas.
+     faixa só: os canais em linha, e por baixo o legal e as coordenadas.
      A coluna das páginas saiu de vez — no ecrã largo o cabeçalho já mostra
      os nomes todos, e no telemóvel a barra de baixo também. Um rodapé não é
      sítio para apresentar ninguém; é sítio para ir embora com elegância. */
@@ -192,7 +186,8 @@ export function rodape(lingua = 'pt', canais = []) {
   alvo.innerHTML = `
     <div class="env">
       <div class="pe__c">${canais.map((c) => `
-        <a href="${c.url}"${c.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'} data-sem-seta data-mag>${icone(c.chave, 'ic ic--pe')}<span>${c.nome}</span></a>`).join('')}</div>
+        <a href="${c.url}"${c.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'} data-sem-seta data-mag${
+          c.url.startsWith('mailto:') ? '' : ` aria-label="${c.nome}: ${c.sub}"`}>${icone(c.chave, 'ic ic--pe')}<span>${c.nome}</span></a>`).join('')}</div>
       <div class="pe__f">
         <span>${t.cred}</span>
         <nav class="pe__legal" aria-label="${t.legal}">

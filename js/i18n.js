@@ -34,8 +34,7 @@ export function outroCaminho(caminho = location.pathname) {
 
 /* Se quem chega lê português, segundo o browser.
  *
- * Serve duas coisas que pareciam separadas e não são: a quem oferecer o
- * inglês, e em que língua pedir o consentimento dos cookies. Um aviso de
+ * Serve para saber em que língua pedir o consentimento dos cookies. Um aviso de
  * privacidade que a pessoa não percebe não é consentimento informado — é um
  * botão que ela carrega para o muro desaparecer. */
 export function lePortugues() {
@@ -48,29 +47,11 @@ export function outraLingua() {
   return outroCaminho() + location.search + location.hash;
 }
 
-/* A língua do utilizador — a prática corrente da web, e o que o tutor pediu:
-   quem lê português fica no português; quem não lê é levado ao inglês, que é
-   a outra língua da casa.
+/* Aqui viveu um reencaminhamento: quem chegasse a uma página portuguesa com o
+   browser noutra língua era mandado para a inglesa. Saiu em dezembro de 2026.
 
-   Três rédeas que mantêm isto honesto:
-
-   - o reencaminhamento **não grava nada**: segue o browser de cada visita.
-     Se o visitante mudar a língua do telemóvel, o sítio acompanha — prender
-     uma pessoa à língua de uma primeira visita não é servi-la;
-   - só a escolha *manual* fica guardada (`fs-lingua`, escrita pela casca ao
-     tocar no botão), e a partir daí é ela que manda;
-   - o `hreflang` continua a declarar o par completo e cada versão liga só a
-     si própria — um motor que execute JavaScript continua a ver as duas
-     casas inteiras.
-
-   `location.replace`, e não `href`: a página portuguesa não entra no
-   histórico, e o botão de voltar não devolve o visitante ao sítio de onde o
-   tirámos. O pré-renderizador (`__estatico`) fica de fora, senão gravava as
-   páginas portuguesas já a fugir para as inglesas. */
-export function convidarLingua() {
-  if (window.__estatico) return;
-  if (lingua() !== 'pt') return;
-  if (lePortugues()) return;
-  try { if (localStorage.getItem('fs-lingua') === 'pt') return; } catch { /* modo privado */ }
-  location.replace(outraLingua());
-}
+   O endereço que se abre é o endereço que se pediu. Uma ligação partilhada
+   para /imprensa.html tem de abrir /imprensa.html, e o Googlebot, que corre
+   JavaScript com o browser em inglês, era tirado de todas as páginas
+   portuguesas antes de as ler. Quem quer a outra língua tem o botão no
+   cabeçalho, e o hreflang diz aos motores qual servir a quem. */

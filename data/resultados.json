@@ -1,23 +1,27 @@
 {
  "atualizado": "2026-12",
  "nota": {
-  "pt": "O número de provas de cada época vem do registo federado dela na Federação Portuguesa de Golfe; a lista mostra as que têm classificação apurada. Voltas e classificações da FPG, do European Golf Rankings, das federações organizadoras e da imprensa desportiva. Cada prova indica a sua fonte.",
-  "en": "The number of events in each season comes from her federated record at the Portuguese Golf Federation; the list shows those with a confirmed placing. Rounds and placings from the FPG, the European Golf Rankings, the organising federations and the sports press. Every event names its source."
+  "pt": "O número de provas de cada época vem do registo federado dela na Federação Portuguesa de Golfe; a lista mostra as que têm classificação apurada. Voltas e classificações da FPG, do European Golf Rankings, das federações organizadoras e da imprensa desportiva. Os resultados indicam a fonte sempre que existe, com ligação quando é pública.",
+  "en": "The number of events in each season comes from her federated record at the Portuguese Golf Federation; the list shows those with a confirmed placing. Rounds and placings from the FPG, the European Golf Rankings, the organising federations and the sports press. Results name their source wherever there is one, with a link when it is public."
  },
  "proximas": [],
  "provas": [
   {
-   "id": "egr-2026-12-04",
+   "id": "morgado-2026",
    "ano": 2026,
-   "data": "2026-12-04",
-   "torneio": {
-    "pt": "Morgado International Junior Classic 2026",
-    "en": "Morgado International Junior Classic 2026"
+   "data": "2026-12-06",
+   "dataTexto": {
+    "pt": "4–6 dezembro 2026",
+    "en": "4–6 December 2026"
    },
-   "campo": "Nau Morgado Golf Resort",
+   "torneio": {
+    "pt": "Morgado International Junior Classic",
+    "en": "Morgado International Junior Classic"
+   },
+   "campo": "NAU Morgado Golf & Country Club",
    "local": {
-    "pt": "Portugal",
-    "en": "Portugal"
+    "pt": "Portimão, Portugal",
+    "en": "Portimão, Portugal"
    },
    "pais": "PT",
    "pos": 2,
@@ -27,19 +31,17 @@
     72
    ],
    "total": 212,
-   "par": null,
-   "escalao": {
-    "pt": "U18",
-    "en": "U18"
-   },
+   "par": -7,
+   "marcador": true,
+   "comunicado": "morgado-2026",
    "selos": [
+    "podio",
     "wagr"
    ],
    "nota": {
-    "pt": "Entrada automática a partir da ficha no European Golf Rankings. Falta confirmar o nome em português, o par e a nota de prova.",
-    "en": "Added automatically from the European Golf Rankings profile. The Portuguese name, the score to par and the event note are still to be confirmed."
+    "pt": "Prova da Series 1 do Portugal Junior Tour. Abriu com 73, no par do campo, e subiu ao 2.º lugar com um 67 (−6), a melhor volta da carreira: um eagle no buraco 3 e seis birdies. Fechou com 72 (−1).",
+    "en": "A Portugal Junior Tour Series 1 event. She opened with a level-par 73 and moved into second with a 67 (−6), the lowest round of her career: an eagle on the 3rd and six birdies. She closed with a 72 (−1)."
    },
-   "porRever": true,
    "fonte": {
     "nome": "European Golf Rankings",
     "url": "https://www.europeangolfrankings.com/players/39992"
@@ -89,7 +91,8 @@
    "fonte": {
     "nome": "FPG",
     "url": "https://portal.fpg.pt/noticias/taca-da-fpg-bpi-em-santo-estevao-da-a-conhecer-as-finalistas-e-os-semifinalistas-para-ultimo-dia/"
-   }
+   },
+   "comunicado": "taca-fpg-2026"
   },
   {
    "id": "italia-sub18-2026",
@@ -150,6 +153,13 @@
    "escalao": {
     "pt": "Absoluto",
     "en": "Overall"
+   },
+   "fonte": {
+    "nome": {
+     "pt": "FPG, scoring",
+     "en": "FPG scoring"
+    },
+    "url": ""
    }
   },
   {
@@ -237,7 +247,8 @@
    "fonte": {
     "nome": "FPG",
     "url": "https://portal.fpg.pt/noticias/francisca-salgado-termina-english-girls-open-em-28-o-lugar/"
-   }
+   },
+   "comunicado": "english-girls-open-2026"
   },
   {
    "id": "euro-equipas-2026",
@@ -1056,7 +1067,8 @@
    "fonte": {
     "nome": "FPG",
     "url": "https://portal.fpg.pt/noticias/figueiredo-belchior-e-pereira-vencem-torneio-do-circuito-aquapor/"
-   }
+   },
+   "ranking": true
   },
   {
    "id": "aquapor-5-2024",
@@ -1235,6 +1247,13 @@
    "escalao": {
     "pt": "Absoluto",
     "en": "Overall"
+   },
+   "fonte": {
+    "nome": {
+     "pt": "FPG, scoring",
+     "en": "FPG scoring"
+    },
+    "url": ""
    }
   },
   {
@@ -1504,6 +1523,13 @@
    "nota": {
     "pt": "No campeonato absoluto espanhol, por iniciativa própria.",
     "en": "The Spanish senior championship, entered on her own initiative."
+   },
+   "fonte": {
+    "nome": {
+     "pt": "FPG, registo federado",
+     "en": "FPG federated record"
+    },
+    "url": ""
    }
   },
   {
@@ -1705,8 +1731,8 @@
     "titulo"
    ],
    "nota": {
-    "pt": "Estava a cinco pancadas da liderança ao fim da primeira volta. Fechou com 70 — três abaixo do par, a melhor volta que lhe está registada — e ganhou o Sub-16 Femininos com onze pancadas de vantagem.",
-    "en": "Five shots off the lead after round one. She closed with a 70 — three under par, the lowest round on her record — and won the U16 Girls by eleven shots."
+    "pt": "Estava a cinco pancadas da liderança ao fim da primeira volta. Fechou com 70 — três abaixo do par, a melhor volta da carreira até então — e ganhou o Sub-16 Femininos com onze pancadas de vantagem.",
+    "en": "Five shots off the lead after round one. She closed with a 70 — three under par, her lowest round until then — and won the U16 Girls by eleven shots."
    },
    "fonte": {
     "nome": "FPG",
@@ -1824,6 +1850,13 @@
    "escalao": {
     "pt": "Absoluto",
     "en": "Overall"
+   },
+   "fonte": {
+    "nome": {
+     "pt": "FPG, scoring",
+     "en": "FPG scoring"
+    },
+    "url": ""
    }
   },
   {
@@ -2023,7 +2056,10 @@
     "en": "Won both the U14 category and the overall title, entered on her own initiative."
    },
    "fonte": {
-    "nome": "Dados da família",
+    "nome": {
+     "pt": "família",
+     "en": "family"
+    },
     "url": ""
    }
   },

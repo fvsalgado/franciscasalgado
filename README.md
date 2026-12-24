@@ -71,6 +71,13 @@ ligação normal. Se falhar lá também, não parte nada — `data/handicap.json
 serve o último valor confirmado à mão, com a data, e o vigia avisa quando esse
 valor fizer mais de trinta dias.
 
+**O sinal.** Um handicap melhor do que scratch escreve-se com «+». A federação
+guarda-o negativo, e é assim que está nos dados (`-1.4`); o sítio mostra
+«+1,4» (`indice()`, em `js/rankings.js`).
+
+A **melhor volta** do cartão da página inicial está em `melhorVolta`, em
+`data/perfil.json`, e muda-se à mão.
+
 ### O gráfico dos rankings
 
 `data/rankings-historico.json` ganha um ponto por cada dia em que o WAGR ou o
@@ -188,7 +195,19 @@ a ordem no sítio — mais recente primeiro):
   extenso (as perguntas frequentes e o relato de cada época) mudam-se à mão, e
   o vigia avisa enquanto alguma disser outro número.
 
-Uma prova ganha (`pos: 1`) entra automaticamente no palmarès. Os contadores por
+- `ranking` — `true` numa classificação de época (o Ranking Ouro Aquapor de
+  2024). Aparece no ano dela, sob «Ranking da época», e **não conta como
+  vitória nem como pódio**: não é uma prova. O vigia usa a mesma regra.
+- `marcador` — `true` mostra as voltas, o total e o par, na página das épocas e
+  no «Último resultado» da inicial. É a exceção: serve a prova em que as voltas
+  são a notícia.
+- `comunicado` — o `id` de um comunicado de `data/imprensa.json`; põe a ligação
+  para ele na prova e no «Último resultado».
+- `fonte` — com `url`, sai como ligação; só com `nome` (o scoring da FPG não
+  tem endereço público que se possa abrir), sai em texto. Sem fonte conhecida,
+  não se escreve nenhuma.
+
+Uma prova ganha (`pos: 1`, sem `ranking`) entra automaticamente no palmarès. Os contadores por
 época, as contagens da carreira e os filtros atualizam-se sozinhos.
 
 **O que fica à vista de cada ano são os destaques** — títulos nacionais,
@@ -239,7 +258,8 @@ secção sai da página.
 }
 ```
 
-- `id` é a âncora: `imprensa.html#taca-fpg-2026` vai direto ao comunicado. Uma
+- `id` é a âncora: `imprensa.html#taca-fpg-2026` vai direto ao comunicado, e
+  abre-o se for um dos anteriores. Uma
   citação em `citacoes` com `"url": "#taca-fpg-2026"` liga para ele sem abrir
   janela nova.
 - `fotos` são nomes de ficheiro da galeria: a legenda, o texto alternativo e o
@@ -258,6 +278,12 @@ Os vídeos não carregam nada do YouTube antes de alguém carregar no botão —
 nem sequer a miniatura. Até lá é uma capa desenhada em CSS, e quem passa pela
 página não é seguido por causa de um vídeo que não chegou a ver.
 
+**Os logótipos dos parceiros são os oficiais, nas cores oficiais**, sem filtros
+nem recoloração, em SVG sempre que a marca o publica; a origem de cada um está
+em `data/creditos.json`. `larg` é a largura do logótipo em percentagem da
+placa, acertada à vista para terem todos o mesmo peso (com a mesma altura, um
+símbolo redondo ficava enorme e um nome comprido um fio).
+
 Na parede de apoios, um item com `logo` mostra o logótipo; sem `logo`, mostra
 o nome na tipografia da casa, dentro do mesmo cartão. Assim a parede lê-se
 como uma só coisa mesmo com logótipos a faltar, e um que chegue amanhã entra
@@ -265,7 +291,9 @@ sem mexer em mais nada. Os logótipos vivem numa placa branca de propósito:
 quase todos são desenhados para fundo claro e desapareceriam no tema escuro.
 Para os que são desenhados a branco — a Lusíadas Saúde só publica essa versão
 — há `"fundo": "escuro"`, que dá àquele cartão uma placa escura, em vez de se
-andar a recolorir o logótipo de outra gente.
+andar a recolorir o logótipo de outra gente. `fundo` também aceita uma cor: a
+UpGame e a WellPutt só publicam a versão para fundo escuro, e a placa leva o
+fundo que elas próprias usam.
 
 **Os grupos são por natureza da relação**, e isso é uma escolha: patrocinador
 principal, parceiro, apoio institucional e campo de casa não são a mesma
@@ -595,6 +623,18 @@ trocasse de língua no browser era, para um motor de busca, uma página só.
 dos dois. Um texto novo leva um `data-t="chave"` no HTML e a mesma chave no
 dicionário; sem tradução fica o português, nunca fica vazio.
 
+O texto que se ouve e não se vê também se traduz: `data-t-alt="chave"` para o
+`alt` de uma fotografia e `data-t-aria="chave"` para um `aria-label`.
+
+**O endereço que se abre é o que se pediu.** Até dezembro de 2026, um browser
+noutra língua era mandado da página portuguesa para a inglesa; o Googlebot, que
+corre JavaScript em inglês, também. A língua troca-se no botão do cabeçalho, e
+o `hreflang` diz aos motores qual servir a quem.
+
+A `404.html` é uma só para as duas línguas: a Vercel serve o mesmo ficheiro
+para qualquer endereço que não exista, e a página mostra-se em inglês quando o
+endereço começa por `/en`. Escreve-se à mão, fora do `traduzir.mjs`.
+
 **O `en/` não se edita** — é gerado, e a próxima passagem do `traduzir.mjs`
 apaga o que lá se escrever à mão.
 
@@ -626,7 +666,7 @@ prova, que citam dezenas de jogadoras — fica para revisão e não entra.
 Nada de medição antes de consentimento — o PostHog só é sequer descarregado
 depois do clique em «Aceitar». A escolha fica em `localStorage`, e não num
 cookie, para que recusar não implique escrever aquilo que a pessoa acabou de
-recusar. Língua e tema também ficam só no navegador de quem visita.
+recusar. O tema escolhido também fica só no navegador de quem visita.
 
 O tema é **claro por omissão**, seja qual for a preferência do sistema; quem
 carrega no botão e escolhe o escuro fica com ele (guardado em `fs-tema`). A
