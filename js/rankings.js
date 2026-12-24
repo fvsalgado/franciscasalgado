@@ -95,14 +95,23 @@ const dataLonga = (iso, lingua) => {
 /* `valida` diz o que faz de uma resposta uma resposta boa. Era `d.posicao`
    fixo, o que servia os dois rankings e mais nada — o handicap não tem
    posição, tem handicap. */
+const ESPERA_MS = 2500;
+
 export async function buscar(rota, instantaneo, valida = (d) => d?.posicao != null) {
-  try {
-    const r = await fetch(rota, { cache: 'no-cache' });
-    if (r.ok) {
-      const d = await r.json();
-      if (valida(d)) return { d, vivo: true };
-    }
-  } catch { /* sem funções, ou sem rede — segue para o instantâneo */ }
+  /* Espera-se pouco, e não se desiste do pedido. A lista da federação chega a
+     demorar doze segundos quando a resposta ainda não está em cache, e quem
+     pinta vários cartões de uma vez ficava à espera do mais lento. Passado o
+     prazo mostra-se o instantâneo; o pedido segue até ao fim na mesma, e é ele
+     que deixa a resposta pronta para quem vier a seguir. */
+  const aoVivo = (async () => {
+    try {
+      const r = await fetch(rota, { cache: 'no-cache' });
+      const d = r.ok ? await r.json() : null;
+      return d && valida(d) ? { d, vivo: true } : null;
+    } catch { return null; /* sem funções, ou sem rede — segue para o instantâneo */ }
+  })();
+  const vivo = await Promise.race([aoVivo, new Promise((ok) => { setTimeout(ok, ESPERA_MS, null); })]);
+  if (vivo) return vivo;
   try {
     const d = await (await fetch(instantaneo, { cache: 'no-cache' })).json();
     if (valida(d)) return { d, vivo: false };
