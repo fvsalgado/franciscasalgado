@@ -311,7 +311,8 @@ export async function saiuEm(cx, lingua = 'pt') {
  * O clipping vivia na página das épocas, por baixo de cada ano. Aquela página
  * passou a ser só a lista de provas, e as peças vieram para a de imprensa —
  * que é onde quem escreve sobre ela as vai procurar. O ano de cada peça sai da
- * data (`"data": "2026-08"`); uma peça sem data não aparece. */
+ * data (`"data": "2026-08"`); uma peça sem data não aparece. Uma peça sem
+ * miniatura mostra o símbolo da casa no lugar dela, e não uma caixa vazia. */
 export async function pecasPorAno(cx, lingua = 'pt') {
   if (!cx) return;
   const { pecas = [], saiuEm: ss = [] } = await ler('imprensa');
@@ -344,7 +345,7 @@ export async function pecasPorAno(cx, lingua = 'pt') {
           <a href="${p.url}" target="_blank" rel="noopener" data-sem-seta data-mag>
             <span class="peca__f">${p.capa
               ? `<img src="/img/imprensa/pecas/${p.capa}" alt="" loading="lazy" decoding="async" data-credito-feito="1" />`
-              : ''}</span>
+              : logo ? `<img class="peca__casa" src="/img/imprensa/${logo}" alt="" loading="lazy" decoding="async" data-credito-feito="1" />` : ''}</span>
             <span class="peca__o">${logo
               ? `<img src="/img/imprensa/${logo}" alt="" loading="lazy" decoding="async" data-credito-feito="1" />`
               : ''}<span>${p.o}</span></span>

@@ -832,6 +832,10 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
 .peca__f img{width:100%;height:100%;object-fit:cover;
              transition:transform .6s var(--curva)}
 .peca a:hover .peca__f img{transform:scale(1.07)}
+/* Sem miniatura, o símbolo da casa ao centro da caixa. */
+.peca__f{display:grid;place-items:center}
+.peca__f .peca__casa{width:46%;height:46%;object-fit:contain;border-radius:50%}
+.peca a:hover .peca__f .peca__casa{transform:none}
 .peca a:hover{padding-left:.8rem;color:var(--relva)}
 .peca__o{display:inline-flex;align-items:center;gap:.45rem;font-size:.65rem;font-weight:800;
          text-transform:uppercase;letter-spacing:.16em;color:var(--relva)}
