@@ -987,7 +987,7 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
 .apoios__l{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr))}
 
 /* ── os principais ──────────────────────────────────────── */
-/* Cinco parceiros principais, e depois tudo o
+/* Dois parceiros principais, e depois tudo o
    resto. Na mesma parede das ferramentas de treino e dos campos, liam-se como
    mais três placas iguais às outras doze: a página tratava por igual o que não
    é igual.
@@ -999,14 +999,10 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
 .apoios__g--destaque .apoios__cab{align-items:center;text-align:center;
                                   margin-bottom:clamp(1.3rem,3vw,2rem)}
 .apoios__g--destaque .rot{color:var(--relva)}
-/* Cinco cartões do mesmo tamanho, sempre. Uma coluna no telemóvel; a partir
-   daí três e dois, com os dois de baixo ao centro; e os cinco em fila quando
-   cabem. Flex e não grelha por causa da segunda fila: numa grelha ficava
-   encostada à esquerda. */
-.apoios__g--destaque .apoios__l{--vao:clamp(.9rem,1.6vw,1.4rem);--n:1;
+/* Dois, grandes: um por linha no telemóvel, lado a lado a partir daí. */
+.apoios__g--destaque .apoios__l{--vao:clamp(.9rem,2.4vw,2rem);--n:1;
                                 display:flex;flex-wrap:wrap;justify-content:center;gap:var(--vao)}
-@media (min-width:640px){.apoios__g--destaque .apoios__l{--n:3}}
-@media (min-width:1080px){.apoios__g--destaque .apoios__l{--n:5}}
+@media (min-width:640px){.apoios__g--destaque .apoios__l{--n:2}}
 .apoios__g--destaque .apoio{flex:0 0 calc((100% - (var(--n) - 1) * var(--vao)) / var(--n) - .05px);min-width:0}
 /* Dentro do painel os cartões deixam de ter caixa: a placa branca do logótipo
    já é a peça, e uma moldura dentro de outra moldura era ruído. */
@@ -1017,8 +1013,14 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
 /* A placa tem proporção fixa: a largura de cada logótipo é uma percentagem
    dela (`larg`, em data/apoios.json), e assim o acerto feito à vista vale em
    qualquer ecrã. */
-.apoios__g--destaque .apoio__cx{width:min(100%,320px);height:auto;aspect-ratio:5/3;padding:0}
+.apoios__g--destaque .apoio__cx{width:min(100%,520px);height:auto;aspect-ratio:5/3;padding:0}
 .apoios__g--destaque .apoio__n{font-size:clamp(1.35rem,2vw,1.6rem);padding-inline:.6rem}
+
+/* A segunda linha: três placas mais pequenas, sempre em fila. */
+.apoios__g--parceiros .apoios__l{grid-template-columns:repeat(3,minmax(0,1fr))}
+.apoios__g--parceiros .apoio{padding:clamp(.6rem,1.8vw,1.4rem);gap:.7rem}
+.apoios__g--parceiros .apoio__cx{width:min(100%,220px);height:auto;aspect-ratio:5/3;padding:0}
+@media (max-width:639px){.apoios__g--parceiros .apoio__x{font-size:.58rem;letter-spacing:.06em}}
 
 /* As ferramentas de treino. Eram uma lista de logótipos à altura de uma linha
    de texto, pintados na tinta da casa; agora cada marca tem a sua placa e as

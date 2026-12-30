@@ -66,7 +66,7 @@ const CABECALHOS = {
   },
   'parcerias.html': {
     titulo: 'Partnerships — Francisca Salgado',
-    desc: 'Partnering with Francisca Salgado: who already backs her, the three ways in — season, event or groundwork — and how to get in touch.',
+    desc: 'The brands and institutions supporting Francisca Salgado, Portuguese national-team amateur golfer, led by Cobra Golf and Puma Golf.',
   },
   'fundme.html': {
     ogAlt: 'Francisca Salgado smiling with her club championship trophy, in a polaroid: Road to Florida, Junior Orange Bowl 2027',

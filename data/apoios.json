@@ -4,20 +4,10 @@
    "id": "patrocinadores",
    "destaque": true,
    "t": {
-    "pt": "Patrocinadores principais",
+    "pt": "Parceiros principais",
     "en": "Principal partners"
    },
    "itens": [
-    {
-     "nome": "Fundação do Desporto",
-     "logo": "fundacao-desporto.svg",
-     "url": "https://fundacaodesporto.pt/",
-     "x": {
-      "pt": "Atleta apoiada desde 2025",
-      "en": "Supported athlete since 2025"
-     },
-     "larg": 76
-    },
     {
      "nome": "Cobra Golf",
      "logo": "cobra-golf.svg",
@@ -37,6 +27,25 @@
       "en": "Apparel"
      },
      "larg": 65
+    }
+   ]
+  },
+  {
+   "id": "parceiros",
+   "t": {
+    "pt": "Parceiros",
+    "en": "Partners"
+   },
+   "itens": [
+    {
+     "nome": "Fundação do Desporto",
+     "logo": "fundacao-desporto.svg",
+     "url": "https://fundacaodesporto.pt/",
+     "x": {
+      "pt": "Atleta apoiada desde 2025",
+      "en": "Supported athlete since 2025"
+     },
+     "larg": 76
     },
     {
      "nome": "Oakley Meta",
