@@ -306,6 +306,57 @@ export async function saiuEm(cx, lingua = 'pt') {
 }
 
 
+/* ── as peças publicadas, por ano ─────────────────────────────
+ *
+ * O clipping vivia na página das épocas, por baixo de cada ano. Aquela página
+ * passou a ser só a lista de provas, e as peças vieram para a de imprensa —
+ * que é onde quem escreve sobre ela as vai procurar. O ano de cada peça sai da
+ * data (`"data": "2026-08"`); uma peça sem data não aparece. */
+export async function pecasPorAno(cx, lingua = 'pt') {
+  if (!cx) return;
+  const { pecas = [], saiuEm: ss = [] } = await ler('imprensa');
+  const anos = new Map();
+  for (const p of pecas) {
+    const ano = String(p.data || '').slice(0, 4);
+    if (!ano) continue;
+    if (!anos.has(ano)) anos.set(ano, []);
+    anos.get(ano).push(p);
+  }
+  mostrar(cx, anos.size > 0);
+  if (!anos.size) { cx.innerHTML = ''; return; }
+
+  const casas = new Map(ss.filter((c) => c?.logo).map((c) => [c.nome, c.logo]));
+  const en = lingua === 'en';
+  const ordem = [...anos.keys()].sort((a, b) => b.localeCompare(a));
+
+  cx.className = 'im-anos';
+  cx.innerHTML = ordem.map((ano, i) => {
+    const ps = anos.get(ano);
+    const quantas = en
+      ? `${ps.length} piece${ps.length === 1 ? '' : 's'}`
+      : `${ps.length} peça${ps.length === 1 ? '' : 's'}`;
+    return `
+    <details class="im-ano" id="im${ano}"${i === 0 ? ' open' : ''}>
+      <summary><span class="im-ano__a num">${ano}</span><span class="im-ano__n">${quantas}</span></summary>
+      <ol class="pecas">${ps.map((p) => {
+        const logo = casas.get(p.o);
+        return `<li class="peca">
+          <a href="${p.url}" target="_blank" rel="noopener" data-sem-seta data-mag>
+            <span class="peca__f">${p.capa
+              ? `<img src="/img/imprensa/pecas/${p.capa}" alt="" loading="lazy" decoding="async" data-credito-feito="1" />`
+              : ''}</span>
+            <span class="peca__o">${logo
+              ? `<img src="/img/imprensa/${logo}" alt="" loading="lazy" decoding="async" data-credito-feito="1" />`
+              : ''}<span>${p.o}</span></span>
+            <span class="peca__t">${tx(p.t, lingua)}</span>
+            <span class="peca__a num">${p.data}<i class="peca__s" aria-hidden="true">↗</i></span>
+          </a></li>`;
+      }).join('')}</ol>
+    </details>`;
+  }).join('');
+}
+
+
 /* ── a equipa técnica ─────────────────────────────────────────
  *
  * Vivia nas parcerias, ao lado dos patrocinadores, em placas do tamanho das

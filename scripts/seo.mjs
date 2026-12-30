@@ -270,25 +270,10 @@ const PAGINAS = {
   'index.html': async (html, l) => [quemE(l), sitio(l),
     { '@type': 'ProfilePage', inLanguage: l === 'en' ? 'en' : 'pt-PT', mainEntity: { '@id': `${SITIO}/#francisca` } },
     await perguntas(html)].filter(Boolean),
-  /* A página das épocas leva as provas e as notícias, que é o que lá está. */
+  /* A página das épocas leva as provas, que é o que lá está. As notícias
+     passaram para a página de imprensa, e a lista delas vai com ela. */
   'resultados.html': async (html, l) => [quemE(l), migalhas('resultados', 'resultados.html', l),
-    listaResultados(l), {
-      '@type': 'ItemList',
-      name: NOMES[l].listaI,
-      numberOfItems: (imprensa.pecas || []).length,
-      itemListElement: (imprensa.pecas || []).slice(0, 40).map((p, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': 'NewsArticle',
-          headline: tx(p.t, l),
-          url: p.url,
-          datePublished: p.data,
-          publisher: { '@type': 'Organization', name: p.o },
-          about: { '@id': `${SITIO}/#francisca` },
-        },
-      })),
-    }],
+    listaResultados(l)],
   'jogadora.html': async (html, l) => [quemE(l), migalhas('jogadora', 'jogadora.html', l),
     { '@type': 'ProfilePage', inLanguage: l === 'en' ? 'en' : 'pt-PT', mainEntity: { '@id': `${SITIO}/#francisca` } }],
   /* O saco, item a item. Uma pergunta como «que driver joga a Francisca
@@ -484,10 +469,10 @@ hreflang. O português é o original; o inglês é tradução dele.
 ## Páginas
 
 - ${SITIO}/ — quem é, números da época, rankings em direto e perguntas frequentes
-- ${SITIO}/resultados.html — época a época: o que aconteceu em cada ano, as provas com voltas, total e fonte, e a imprensa desse ano
+- ${SITIO}/resultados.html — época a época: as competições de cada ano, uma a uma, com classificação e fonte
 - ${SITIO}/jogadora.html — a ficha dela para quem treina: rankings, o saco, a equipa técnica e contacto
 - ${SITIO}/witb.html — o equipamento, taco a taco: marca, modelo, loft e shaft de cada, mais bola, luva e saco
-- ${SITIO}/imprensa.html — comunicados, biografia curta, ficha, citações com fonte, fotografias e fichas oficiais
+- ${SITIO}/imprensa.html — comunicados, biografia curta, ficha, citações com fonte, fotografias, as notícias publicadas por ano e fichas oficiais
 - ${SITIO}/parcerias.html — quem apoia, o que um apoio pode cobrir, e como falar com ela
 
 ## Perguntas e respostas

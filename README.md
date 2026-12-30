@@ -34,7 +34,7 @@ npx serve .          # ou: python3 -m http.server
 | `base.js` | arranque partilhado: tema, consentimento, língua, casca, movimento |
 | `casca.js` | cabeçalho, menu de telemóvel, rodapé e o botão de tema |
 | `campo.js` | o fundo do hero — carta topográfica animada em WebGL |
-| `resultados.js` | as épocas: o relato do ano, as provas, o marcador, os filtros e a imprensa desse ano |
+| `resultados.js` | as épocas: o título do ano, as provas uma a uma, o marcador e os filtros |
 | `conteudo.js` | números, factos, citações, ligações e as quatro portas |
 | `media.js` | galeria, vídeos e a parede de apoios |
 | `rankings.js` | os dois cartões de ranking, o mundial e o europeu |
@@ -228,8 +228,8 @@ página das épocas. É o `ano` que o liga à época certa.
 `data/imprensa.json`: `citacoes` (com ligação à peça de onde saíram), `pecas`
 (o clipping, 40 peças de 2019 a 2026) e `saiuEm` (as oito casas onde saiu).
 
-As peças aparecem na página das épocas, por baixo do ano em que saíram — a
-data (`"data": "2026-08"`) é o que as põe lá. Uma peça sem data não aparece.
+As peças aparecem na página de imprensa, arrumadas por ano — a data
+(`"data": "2026-08"`) é o que as põe no ano certo. Uma peça sem data não aparece.
 
 A miniatura de cada peça (`capa`) e o símbolo de cada casa são descarregados
 uma vez pelo `capas-imprensa.mjs` e pelo `logos-imprensa.mjs`, e ficam em

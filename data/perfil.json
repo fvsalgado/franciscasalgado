@@ -328,14 +328,14 @@
   "apoioNumeros": [
     {
       "v": "44",
-      "ir": "/resultados.html",
+      "ir": "/imprensa.html#noticias",
       "r": {
         "pt": "Peças de imprensa",
         "en": "Press pieces"
       },
       "n": {
-        "pt": "Desde 2019, arrumadas por ano na página das épocas.",
-        "en": "Since 2019, filed by year on the season-by-season page."
+        "pt": "Desde 2019, arrumadas por ano na página de imprensa.",
+        "en": "Since 2019, filed by year on the press page."
       }
     },
     {

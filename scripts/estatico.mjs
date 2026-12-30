@@ -59,7 +59,7 @@ const GUARDAR = [
   'nav', 'pe',                                        // menu e rodapé: as ligações
   'prox', 'nums', 'citacoes', 'saiuEm', 'rankings',   // inicial
   'proximas', 'contagens', 'filtros', 'epocas', 'videos', 'notaFonte', // épocas
-  'comunicado', 'factos', 'plats', 'gal',             // imprensa
+  'comunicado', 'factos', 'plats', 'gal', 'pecasAno', // imprensa
   'numsApoio', 'apoios', 'escadas',                   // parcerias
   'recNums', 'curva', 'witbL', 'equipaL', 'swingV',             // a jogadora
 ];

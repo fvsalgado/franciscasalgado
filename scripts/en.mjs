@@ -80,6 +80,7 @@ export const EN = {
   im_k3: 'Quotes',
   im_k4: 'Photographs',
   im_k5: 'Links',
+  im_k6: 'Coverage',
   im_bio_rot: 'Short biography',
   im_bio: '<p>Francisca Salgado is an amateur golfer from Vale de Janelas, in Óbidos, and a member of the Portuguese women\'s amateur national team. She has five national titles: U10 in 2019, U12 and the 3rd Category in 2021 and, in 2026, the Amateur Pairs — alongside Rodrigo Constantino — and the U18.</p><p>She won the first Drive Tour event and the GJG Algarve Juniors International in 2024, and was third at the Memorial Celia Barquín, in Asturias, in 2025. In the FPG Cup she was runner-up in 2025 and again in 2026. In December 2026 she finished second at the Morgado International Junior Classic, in Portimão, on 212 (−7), with the lowest round of her career: a 67, six under par.</p><p>She has played for the national team since 2021. She has competed in nine countries — Spain, France, Belgium, Slovakia, Finland, Ireland, England and Italy as well as Portugal — including two European Young Masters, two Amundi Evian Juniors Cups and two European Ladies\' Team Championships. In 2026 she finished the English Girls\' Open in 28th. She is supported by the Fundação do Desporto.</p>',
   im_factos: 'Facts',
@@ -91,7 +92,10 @@ export const EN = {
   im_fot_txt: 'Published with the permission of the Portuguese Golf Federation and the clubs. Free to reproduce in pieces about the player, with the credit visible. Original resolution on request.',
   im_lig_rot: 'Links',
   im_lig_tit: 'Official profiles',
-  im_lig_txt: 'Results and placings can be checked at source. The <strong>pieces already published</strong> about her are in <a class="lig" href="resultados.html">season by season</a>, under the year they ran.',
+  im_lig_txt: 'Results and placings can be checked at source.',
+  im_pe_rot: 'In the press',
+  im_pe_tit: 'Published coverage',
+  im_pe_txt: 'What has already run about her, filed by year. Each piece opens at its source.',
 
   /* ── parcerias ──────────────────────────────────────────── */
   ap2_rot: 'Partnerships',

@@ -615,7 +615,7 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
  * doze ecrãs de telemóvel para chegar ao fim de uma página que é para se
  * percorrer, e o que se procura numa página destas é quase sempre um ano em
  * concreto. */
-.epoca{margin-top:clamp(2.6rem,6vw,4.6rem)}
+.epoca{margin-top:clamp(2rem,4.5vw,3.4rem)}
 .epoca:first-child{margin-top:0}
 .epoca__cab{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem 1.5rem;flex-wrap:wrap;
             padding-bottom:.9rem;border-bottom:2px solid var(--linha-forte);
@@ -652,12 +652,15 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
           color:var(--tinta-fraca);margin:0}
 .epoca__r b{color:var(--relva)}
 
-/* O relato do ano, entre o número e a lista de provas. */
-.epoca__conta{margin:clamp(1.3rem,2.6vw,1.9rem) 0 clamp(1.5rem,3vw,2.2rem);
-              max-width:62ch}
+/* O título da época, dentro do puxador: lê-se com o ano fechado, e é o que
+   diz o que aquele ano valeu. Num ecrã largo fica ao lado do ano; no telemóvel
+   ocupa a linha de baixo. */
 .epoca__t{font-family:var(--display);font-weight:400;font-variation-settings:'opsz' 36;
-          font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.22;letter-spacing:-.01em;margin:0}
-.epoca__x{margin:.6rem 0 0;font-size:.92rem;line-height:1.68;color:var(--tinta-fraca)}
+          font-size:clamp(1.08rem,1.9vw,1.4rem);line-height:1.2;letter-spacing:-.01em;margin:0;
+          flex:1 1 14rem;min-width:0}
+@media (max-width:640px){.epoca__t{grid-column:1/-1;margin:.15rem 0 .1rem}}
+/* Quantas provas estão na lista, de quantas fez. */
+.epoca__n{margin:.8rem 0 .15rem;font-size:.74rem;line-height:1.4;color:var(--tinta-fraca)}
 
 /* As contagens da carreira, à cabeça da página das épocas. */
 .conta{display:grid;gap:1px;margin-bottom:clamp(2rem,4vw,3rem);
@@ -674,35 +677,33 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
           text-transform:uppercase;color:var(--tinta-fraca);
           overflow-wrap:break-word;hyphens:auto}
 
-/* Os destaques do ano: o que ficou, e não o que se jogou. */
-.dests{display:grid;gap:1px;margin:clamp(1.2rem,2.4vw,1.8rem) 0 0;
-       grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.dests:empty{display:none}
-.dest{background:var(--papel);box-shadow:0 0 0 1px var(--linha);padding:1.1rem 1.25rem}
-.dest__r{margin:0;font-size:.62rem;font-weight:800;letter-spacing:.16em;
-         text-transform:uppercase;color:var(--relva)}
-.dest__l{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.45rem}
-.dest__l li{font-size:.9rem;line-height:1.4}
-.dest__l b{font-weight:600}
-.dest__o{color:var(--tinta-fraca);font-size:.8rem}
-.epoca__todas{margin-top:clamp(1.2rem,2.4vw,1.7rem)}
-.epoca__todas .provas{margin-top:.4rem}
-
-/* A imprensa do ano fica fechada: são quarenta peças no total, e abertas de
-   uma vez enterravam as provas, que é o que se vem cá ver. */
-.epoca__im{margin-top:clamp(1.4rem,3vw,2rem);border-top:1px solid var(--linha);padding-top:.35rem}
-.epoca__im summary{list-style:none;cursor:pointer;padding:.7rem 0;
-                   font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em;
-                   color:var(--tinta-fraca);display:flex;align-items:center;gap:.6rem;
-                   transition:color .3s var(--curva)}
-.epoca__im summary::-webkit-details-marker{display:none}
-.epoca__im summary::before{content:"";width:.5rem;height:.5rem;flex:none;
-                           border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
-                           transform:rotate(45deg) translate(-2px,-2px);
-                           transition:transform .3s var(--curva)}
-.epoca__im[open] summary::before{transform:rotate(225deg) translate(-1px,-1px)}
-.epoca__im summary:hover{color:var(--relva)}
-.epoca__im .pecas{margin-top:.4rem}
+/* ── as provas de uma época, em linha curta ─────────────── */
+/* Na página das épocas a lista está à vista logo ao abrir o ano, e por isso
+   cada prova ocupa metade do que ocupava: caixa do lugar mais pequena, a data
+   sem o ano (que está em cima, em grande), e as etiquetas e a fonte na mesma
+   linha. A lista da página inicial não muda. */
+.provas--c{border-top:0}
+.epoca__n + .provas--c{border-top:1px solid var(--linha)}
+.prova--c{gap:.3rem clamp(.85rem,2vw,1.8rem);padding:.78rem 0;align-items:start}
+.prova--c .pos{min-width:2.7rem;font-size:1.12rem;border-radius:11px;margin-top:.12rem}
+.prova--c .pos--sem .ph__i{width:1.1rem;height:1.1rem}
+.prova--c .prova__q{gap:.16rem}
+.prova--c .prova__data{font-size:.6rem;letter-spacing:.14em}
+.prova--c .prova__t{font-size:clamp(.97rem,1.25vw,1.08rem);line-height:1.25}
+.prova--c .prova__l{font-size:.78rem;line-height:1.35}
+.prova--c .prova__m{margin:.1rem 0 0;font-size:.84rem}
+.prova--c .prova__a{gap:.32rem .9rem;align-items:center}
+.prova--c .prova__s{display:inline-flex;flex-wrap:wrap;gap:.3rem}
+.prova--c .selo{font-size:.54rem;letter-spacing:.11em;padding:.2rem .46rem}
+.prova--c .prova__f{margin:0;font-size:.58rem;letter-spacing:.11em;gap:.2rem .8rem}
+@media (max-width:820px){
+  .prova--c .prova__a{grid-column:2;justify-content:flex-start;margin-top:.12rem}
+}
+@media (min-width:821px){
+  .prova--c{align-items:center;padding:.85rem 0}
+  .prova--c .pos{margin-top:0}
+  .prova--c .prova__a{flex-direction:column;align-items:flex-end;gap:.4rem}
+}
 
 /* ── palmarès ───────────────────────────────────────────── */
 .palm{display:grid;gap:1px}
@@ -797,6 +798,28 @@ a.numo--ir:hover .numo__r::after,a.numo--ir:focus-visible .numo__r::after{transf
 .saiu__l{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
 .saiu__l li{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.13em;
             color:var(--tinta-fraca);border:1px solid var(--linha);border-radius:999px;padding:.42rem .85rem}
+
+/* As peças publicadas, por ano. Viviam na página das épocas, por baixo de cada
+   ano; passaram para aqui, que é onde um jornalista as procura. Cada ano abre
+   e fecha, e só o mais recente nasce aberto: são mais de quarenta peças. */
+.im-ano{border-top:1px solid var(--linha)}
+.im-ano:last-child{border-bottom:1px solid var(--linha)}
+.im-ano summary{list-style:none;cursor:pointer;padding:.9rem 0;display:flex;align-items:baseline;gap:.9rem;
+                -webkit-tap-highlight-color:transparent;transition:color .3s var(--curva)}
+.im-ano summary::-webkit-details-marker{display:none}
+.im-ano__a{font-family:var(--display);font-weight:400;font-variation-settings:'opsz' 60;
+           font-size:clamp(1.55rem,3vw,2.1rem);line-height:1;letter-spacing:-.02em;
+           font-variant-numeric:tabular-nums}
+.im-ano__n{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.15em;
+           color:var(--tinta-fraca)}
+.im-ano summary::after{content:"";width:.55rem;height:.55rem;flex:none;margin-left:auto;align-self:center;
+                       border-right:2px solid var(--tinta-fraca);border-bottom:2px solid var(--tinta-fraca);
+                       transform:rotate(45deg) translate(-2px,-2px);
+                       transition:transform .35s var(--curva),border-color .3s var(--curva)}
+.im-ano[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+@media (hover:hover){.im-ano summary:hover{color:var(--relva)}.im-ano summary:hover::after{border-color:var(--relva)}}
+.im-ano summary:focus-visible{outline:2px solid var(--relva);outline-offset:4px}
+.im-ano .pecas{margin:0 0 1.3rem}
 
 .pecas{list-style:none;margin:1.2rem 0 0;padding:0;border-top:1px solid var(--linha)}
 .peca{border-bottom:1px solid var(--linha)}

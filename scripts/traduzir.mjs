@@ -48,7 +48,7 @@ const CABECALHOS = {
   'resultados.html': {
     titulo: 'Results — Francisca Salgado',
     desc: 'Francisca Salgado year by year: five national titles, twenty national-team appearances '
-      + 'and the highlights of every season.',
+      + 'and every season, event by event.',
   },
   'jogadora.html': {
     titulo: 'Francisca Salgado — the player',

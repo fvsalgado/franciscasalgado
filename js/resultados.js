@@ -188,6 +188,65 @@ function linhaProva(p, lingua, { comNota = false } = {}) {
     </article>`;
 }
 
+/* Dentro de uma época o ano já está dito em cima, em grande: a data de cada
+   prova diz o dia e o mês, e chega. */
+const MESES_L = {
+  pt: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+};
+
+function dataSemAno(p, lingua) {
+  if (p.dataTexto) return tx(p.dataTexto, lingua).replace(new RegExp(`[\\s,]*${p.ano}\\s*$`), '');
+  const d = new Date(`${p.data}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return '';
+  return `${d.getDate()} ${MESES_L[lingua === 'en' ? 'en' : 'pt'][d.getMonth()]}`;
+}
+
+/* ── uma prova, na página das épocas ──────────────────────────
+ *
+ * A página das épocas é a lista de provas, e mais nada: o relato do ano, a
+ * caixa de destaques e a imprensa saíram daqui (a imprensa mora agora na
+ * página dela). Com a lista à vista logo ao abrir o ano, cada prova tem de
+ * caber em pouco: o lugar, o nome, quando e onde, e de onde vem o resultado.
+ *
+ * Uma etiqueta escrita por extenso — «Campeã Nacional», «Vice-campeã» — já diz
+ * que houve título ou pódio; a etiqueta genérica ao lado seria dizer o mesmo
+ * duas vezes, e sai. */
+function linhaEpoca(p, lingua) {
+  const en = lingua === 'en';
+  const local = [p.campo, tx(p.local, lingua)].filter(Boolean).join(' · ');
+  const quando = [dataSemAno(p, lingua), p.escalao ? tx(p.escalao, lingua) : ''].filter(Boolean).join(' · ');
+  const especial = p.posTexto ? `<span class="selo selo--titulo">${tx(p.posTexto, lingua)}</span>` : '';
+  const genericos = selos(p.posTexto
+    ? { selos: (p.selos || []).filter((x) => x !== 'titulo' && x !== 'podio') } : p, lingua);
+
+  const origem = `${en ? 'Source' : 'Fonte'}: ${tx(p.fonte?.nome, lingua)}`;
+  const fonte = !p.fonte?.nome ? ''
+    : p.fonte.url
+      ? `<a href="${p.fonte.url}" target="_blank" rel="noopener" data-mag>${origem}</a>`
+      : `<span>${origem}</span>`;
+  const comunicado = p.comunicado
+    ? `<a href="${comunicadoDe(p, lingua)}" data-mag>${en ? 'Press release' : 'Comunicado'}</a>` : '';
+  const voltas = marcador(p, lingua);
+  const etiquetas = `${especial}${genericos}`;
+  const ligacoes = [comunicado, fonte].filter(Boolean).join(' ');
+
+  return `
+    <article class="prova prova--c" data-ano="${p.ano}" data-id="${p.id}">
+      ${caixaPos(p, lingua)}
+      <div class="prova__q">
+        ${quando ? `<span class="prova__data num">${quando}</span>` : ''}
+        <h3 class="prova__t">${tx(p.torneio, lingua)}</h3>
+        ${local ? `<p class="prova__l">${local}</p>` : ''}
+        ${voltas ? `<p class="prova__m num">${voltas}</p>` : ''}
+      </div>
+      ${etiquetas || ligacoes ? `<div class="prova__a">
+        ${etiquetas ? `<span class="prova__s">${etiquetas}</span>` : ''}
+        ${ligacoes ? `<p class="prova__f">${ligacoes}</p>` : ''}
+      </div>` : ''}
+    </article>`;
+}
+
 /* O realce ao passar por cima é feito aqui, e não em CSS puro, porque o
    preenchimento tem de sair quando o ponteiro vai para a linha seguinte —
    com :hover encavalitavam-se dois preenchimentos durante a transição. */
@@ -220,31 +279,16 @@ export async function ultimas(cx, lingua = 'pt', quantas = 5) {
 
 /* ── lista completa, por época, com filtros ───────────────── */
 
-/* O que aconteceu numa época não é só a lista de provas: é também o que ela
-   fez nesse ano, escrito por extenso, e o que se escreveu sobre ela. Estavam
-   em três páginas diferentes, e a ordem era a mesma nas três. Aqui vêm juntos,
-   por baixo do mesmo ano. */
-async function extras(lingua) {
-  const nada = { texto: new Map(), pecas: new Map(), casas: new Map() };
+/* O título de cada época — «Campeã nacional Sub-18 e de Pares» — é a única
+   frase que fica por baixo do ano. Vem do data/perfil.json (`percurso`), onde
+   continua também o relato por extenso, que a página já não mostra. */
+async function titulosDasEpocas() {
   try {
-    const [perfil, imprensa] = await Promise.all([
-      (await fetch('/data/perfil.json', { cache: 'no-cache' })).json(),
-      (await fetch('/data/imprensa.json', { cache: 'no-cache' })).json(),
-    ]);
-
-    const texto = new Map((perfil.percurso || []).map((e) => [String(e.ano), e]));
-    const pecas = new Map();
-    for (const p of imprensa.pecas || []) {
-      const ano = String(p.data || '').slice(0, 4);
-      if (!ano) continue;
-      if (!pecas.has(ano)) pecas.set(ano, []);
-      pecas.get(ano).push(p);
-    }
-    const casas = new Map((imprensa.saiuEm || []).filter((c) => c?.logo).map((c) => [c.nome, c.logo]));
-    return { texto, pecas, casas };
+    const perfil = await (await fetch('/data/perfil.json', { cache: 'no-cache' })).json();
+    return new Map((perfil.percurso || []).map((e) => [String(e.ano), e.t]));
   } catch (e) {
     console.warn('época:', e.message);
-    return nada;
+    return new Map();
   }
 }
 
@@ -303,7 +347,7 @@ export async function porEpoca(cx, filtrosCx, lingua = 'pt') {
     cx.innerHTML = `<p class="provas__vazio">${lingua === 'en' ? 'No results yet.' : 'Ainda sem resultados.'}</p>`;
     return;
   }
-  const mais = await extras(lingua);
+  const titulos = await titulosDasEpocas();
   const en = lingua === 'en';
 
   const FILTROS = [
@@ -340,15 +384,10 @@ export async function porEpoca(cx, filtrosCx, lingua = 'pt') {
       const vitorias = doAno.filter(ganhou).length;
       const podios = doAno.filter(noPodio).length;
 
-      /* O relato, os destaques e a imprensa do ano só aparecem sem filtro
-         posto. Com «Vitórias» escolhido, a lista mostra três provas e seria
-         estranho trazer atrás o relato de uma época inteira. */
+      /* Sem filtro posto, o ano conta as provas todas do registo federado;
+         com «Vitórias» ou «Seleção» escolhido, conta o que está à frente dos
+         olhos — senão o número do ano deixava de bater certo com a lista. */
       const inteira = ativo === 'tudo';
-
-      /* Quantas provas fez naquele ano é coisa do registo federado; quantas
-         estão contadas aqui em baixo é outra. Com um filtro posto — «Vitórias»,
-         «Seleção» — o número do ano deixaria de bater certo com o que se vê,
-         e aí conta-se o que está à frente dos olhos. */
       const todas = inteira ? Math.max(fpg.anos?.[ano] || 0, doAno.length) : doAno.length;
 
       const resumo = lingua === 'en'
@@ -359,104 +398,39 @@ export async function porEpoca(cx, filtrosCx, lingua = 'pt') {
           (podios ? ` · <b>${podios}</b> pódio${podios === 1 ? '' : 's'}` : '') +
           (vitorias ? ` · <b>${vitorias}</b> vitória${vitorias === 1 ? '' : 's'}` : '');
 
-      const conta = mais.texto.get(String(ano));
-      const ps = mais.pecas.get(String(ano)) || [];
+      const titulo = tx(titulos.get(String(ano)), lingua);
 
-      const historia = inteira && conta ? `
-        <div class="epoca__conta">
-          <h3 class="epoca__t">${conta.t?.[lingua] || conta.t?.pt || ''}</h3>
-          <p class="epoca__x">${conta.x?.[lingua] || conta.x?.pt || ''}</p>
-        </div>` : '';
-
-      const imprensa = inteira && ps.length ? `
-        <details class="epoca__im">
-          <summary><span>${ps.length} ${
-            en ? `press piece${ps.length === 1 ? '' : 's'}` : `peça${ps.length === 1 ? '' : 's'} de imprensa`
-          }</span></summary>
-          <ol class="pecas">${ps.map((p) => {
-            const logo = mais.casas.get(p.o);
-            return `<li class="peca">
-              <a href="${p.url}" target="_blank" rel="noopener" data-sem-seta data-mag>
-                <span class="peca__f">${p.capa
-                  ? `<img src="/img/imprensa/pecas/${p.capa}" alt="" loading="lazy" decoding="async" data-credito-feito="1" />`
-                  : ''}</span>
-                <span class="peca__o">${logo
-                  ? `<img src="/img/imprensa/${logo}" alt="" loading="lazy" decoding="async" data-credito-feito="1" />`
-                  : ''}<span>${p.o}</span></span>
-                <span class="peca__t">${p.t?.[lingua] || p.t?.pt || ''}</span>
-                <span class="peca__a num">${p.data}<i class="peca__s" aria-hidden="true">↗</i></span>
-              </a></li>`;
-          }).join('')}</ol>
-        </details>` : '';
-
-      /* O que fica à vista de cada ano são os destaques — títulos, vitórias e
-         internacionalizações —, e não o resultado de cada volta. Uma época tem
-         provas boas e provas más, e uma lista de todas as voltas afoga as
-         primeiras nas segundas. Quem quiser o registo inteiro abre-o. */
-      const destaque = (r, itens) => (itens.length ? `
-        <div class="dest">
-          <p class="dest__r">${r}</p>
-          <ul class="dest__l">${itens.join('')}</ul>
-        </div>` : '');
-
-      const nome = (p) => tx(p.torneio, lingua);
-      const onde = (p) => tx(p.local, lingua).split(',').pop().trim();
-
-      const titulos = doAno.filter((p) => p.nacional === 'campea')
-        .map((p) => `<li><b>${nome(p)}</b></li>`);
-      const vices = doAno.filter((p) => p.nacional === 'vice')
-        .map((p) => `<li>${nome(p)}</li>`);
-      const ganhas = doAno.filter((p) => ganhou(p) && p.nacional !== 'campea')
-        .map((p) => `<li><b>${nome(p)}</b></li>`);
-      const rankings = doAno.filter((p) => p.ranking)
-        .map((p) => `<li><b>${nome(p)}</b></li>`);
-      const caps = doAno.filter((p) => p.selos?.includes('selecao'))
-        .map((p) => `<li>${nome(p)}${onde(p) ? ` <span class="dest__o">${onde(p)}</span>` : ''}</li>`);
-
-      const destaques = inteira ? [
-        destaque(en ? 'National champion' : 'Campeã nacional', titulos),
-        destaque(en ? 'Wins' : 'Vitórias', ganhas),
-        destaque(en ? 'Season ranking' : 'Ranking da época', rankings),
-        destaque(en ? 'National runner-up' : 'Vice-campeã nacional', vices),
-        destaque(en ? 'For Portugal' : 'Ao serviço da Seleção', caps),
-      ].join('') : '';
-
-      const lista = `<div class="provas">${doAno.map((p) => linhaProva(p, lingua, { comNota: true })).join('')}</div>`;
+      /* «32 provas» no cabeçalho e catorze na lista era uma contradição a duas
+         linhas de distância. A lista tem as provas com resultado apurado — e
+         diz quantas são, de quantas. */
+      const n = doAno.length;
+      const apuradas = inteira && todas > n ? `
+          <p class="epoca__n">${en
+            ? `${n} of ${todas} events, ${n === 1 ? 'the one' : 'those'} with a confirmed result`
+            : `${n} de ${todas} provas, ${n === 1 ? 'a que tem' : 'as que têm'} resultado apurado`}</p>` : '';
 
       /* Cada época abre e fecha, e só a primeira nasce aberta.
        *
-       * Nove épocas seguidas eram 6800 pixéis de rolagem antes de se chegar ao
-       * fim — doze ecrãs de telemóvel para uma página que é para se percorrer,
-       * não para se ler de uma ponta à outra. E o que se procura numa página
-       * destas é quase sempre um ano em concreto.
+       * Nove épocas seguidas eram doze ecrãs de telemóvel para uma página que
+       * é para se percorrer, e o que se procura é quase sempre um ano em
+       * concreto. Fechada, a época continua a dizer o que interessa: o ano, o
+       * título dele, quantas provas, quantos pódios, quantas vitórias. Aberta,
+       * mostra logo as provas — sem segundo toque.
        *
-       * Fechada, a época continua a dizer o que interessa: o ano, quantas
-       * provas, quantos pódios, quantas vitórias. Isso é o resumo de uma época
-       * inteira numa linha, e é a linha que faz decidir se vale a pena abrir.
+       * Com um filtro posto abrem todas: quem escolhe «Vitórias» quer vê-las,
+       * e são poucas linhas por ano.
        *
        * `<details>` e não JavaScript: o conteúdo continua no HTML — quem indexa
        * lê-o na mesma —, funciona sem uma linha de script, e o browser trata do
        * teclado e do leitor de ecrã sem ninguém lhe pedir. */
       return `
-        <details class="epoca" id="e${ano}"${ano === anos[0] ? ' open' : ''}>
+        <details class="epoca" id="e${ano}"${ano === anos[0] || !inteira ? ' open' : ''}>
           <summary class="epoca__cab">
             <h2 class="epoca__ano num">${ano}</h2>
+            ${titulo ? `<p class="epoca__t">${titulo}</p>` : ''}
             <p class="epoca__r">${resumo}</p>
-          </summary>
-          ${historia}
-          ${inteira ? `<div class="dests">${destaques}</div>
-          <details class="epoca__im epoca__todas">
-            <!-- «as 11 provas de 2026» debaixo de «33 provas» era uma
-                 contradição a duas linhas de distância. O que a lista tem são
-                 as provas com classificação apurada — e é isso que passa a
-                 dizer. -->
-            <summary><span>${en
-              ? (doAno.length === 1 ? `the one confirmed result of ${ano}` : `${doAno.length} confirmed results of ${ano}`)
-              : (doAno.length === 1 ? `o resultado apurado de ${ano}` : `${doAno.length} resultados apurados de ${ano}`)
-            }</span></summary>
-            ${lista}
-          </details>` : lista}
-          ${imprensa}
+          </summary>${apuradas}
+          <div class="provas provas--c">${doAno.map((p) => linhaEpoca(p, lingua)).join('')}</div>
         </details>`;
     }).join('');
 
