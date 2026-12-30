@@ -13,6 +13,18 @@
  *   MIAMI_PASSE=… node scripts/miami.mjs fechar /tmp/miami.html   cifra para miami/index.html
  *
  * A página em claro não entra no repositório: edita-se fora dele e fecha-se.
+ *
+ * Há uma segunda página atrás da mesma porta, a da viagem
+ * (franciscasalgado.golf/miami/viagem, em miami/viagem.html), preparada por
+ * scripts/miami-viagem.mjs. Os mesmos comandos servem-na com o nome no fim:
+ *
+ *   MIAMI_PASSE=… node scripts/miami.mjs abrir /tmp/viagem.html viagem
+ *   MIAMI_PASSE=… node scripts/miami.mjs fechar /tmp/viagem.html viagem
+ *
+ * E, para quem cifrou a página noutro lado (no telemóvel, sem a palavra-passe
+ * passar por mais ninguém) e só traz o pacote já cifrado:
+ *
+ *   node scripts/miami.mjs montar /tmp/pacote.json viagem
  */
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -20,7 +32,13 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DESTINO = join(RAIZ, 'miami', 'index.html');
+/* Cada página lembra-se da sua palavra-passe no telemóvel. A da viagem
+ * experimenta também a da outra, sem lhe mexer: quem já abriu /miami e tem a
+ * mesma palavra-passe entra sem a escrever. */
+const PAGINAS = {
+  index: { ficheiro: 'index.html', lembra: 'miami27-passe', tambem: [] },
+  viagem: { ficheiro: 'viagem.html', lembra: 'miami27-viagem-passe', tambem: ['miami27-passe'] },
+};
 const ITERACOES = 600000;
 const { subtle } = globalThis.crypto;
 
@@ -39,7 +57,8 @@ function paraOSitio(html) {
     .replace(/<link rel="preconnect"[^>]*>\n?/g, '')
     .replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\n?/, LETRAS)
     .replace(/<meta name="claude:search"[^>]*>\n?/, '')
-    .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">');
+    .replace('<meta charset="utf-8">', m => html.includes('<meta name="robots"') ? m
+      : '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">');
 }
 
 const LETRAS = `<style>
@@ -49,20 +68,40 @@ const LETRAS = `<style>
 </style>
 `;
 
-async function fechar(origem, passe) {
+function porta(pagina, pacote) {
+  const destino = join(RAIZ, 'miami', pagina.ficheiro);
+  mkdirSync(dirname(destino), { recursive: true });
+  writeFileSync(destino, PORTA
+    .replace('__LEMBRA__', pagina.lembra)
+    .replace('__TAMBEM__', JSON.stringify(pagina.tambem))
+    .replace('__PACOTE__', () => JSON.stringify(pacote)));
+}
+
+async function fechar(origem, passe, pagina) {
   const claro = paraOSitio(readFileSync(origem, 'utf8'));
   const sal = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const k = await chave(passe, sal, ['encrypt']);
   const cifrado = await subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(claro));
   const pacote = { v: 1, it: ITERACOES, sal: b64(sal), iv: b64(iv), dados: b64(new Uint8Array(cifrado)) };
-  mkdirSync(dirname(DESTINO), { recursive: true });
-  writeFileSync(DESTINO, PORTA.replace('__PACOTE__', JSON.stringify(pacote)));
-  console.log(`miami/index.html: ${claro.length} caracteres em claro, cifrados.`);
+  porta(pagina, pacote);
+  console.log(`miami/${pagina.ficheiro}: ${claro.length} caracteres em claro, cifrados.`);
 }
 
-async function abrir(saida, passe) {
-  const html = readFileSync(DESTINO, 'utf8');
+/* Um pacote cifrado noutro lado, com a mesma receita: confere-se o feitio (a
+ * palavra-passe não está aqui para conferir mais) e põe-se atrás da porta. */
+function montar(origem, pagina) {
+  const p = JSON.parse(readFileSync(origem, 'utf8'));
+  const certo = p && p.v === 1 && p.it === ITERACOES
+    && [p.sal, p.iv, p.dados].every(x => typeof x === 'string' && /^[A-Za-z0-9+/]+={0,2}$/.test(x))
+    && deB64(p.sal).length === 16 && deB64(p.iv).length === 12 && deB64(p.dados).length > 16;
+  if (!certo) throw new Error('O pacote não tem o feitio que a porta sabe abrir.');
+  porta(pagina, { v: p.v, it: p.it, sal: p.sal, iv: p.iv, dados: p.dados });
+  console.log(`miami/${pagina.ficheiro}: pacote de ${deB64(p.dados).length - 16} bytes em claro, montado.`);
+}
+
+async function abrir(saida, passe, pagina) {
+  const html = readFileSync(join(RAIZ, 'miami', pagina.ficheiro), 'utf8');
   const p = JSON.parse(html.match(/<script id="pacote" type="application\/json">(.*?)<\/script>/s)[1]);
   const k = await chave(passe, deB64(p.sal), ['decrypt']);
   const claro = await subtle.decrypt({ name: 'AES-GCM', iv: deB64(p.iv) }, k, deB64(p.dados));
@@ -135,32 +174,40 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--laranja);outlin
     return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(P.iv) }, k, b(P.dados)));
   }
   function mostrar(html) { document.open(); document.write(html); document.close(); }
-  async function tentar(passe, lembrada) {
+  const AQUI = '__LEMBRA__', TAMBEM = __TAMBEM__;
+  async function tentar(passe, lembrada, deOutra) {
     bt.disabled = true; msg.textContent = 'A abrir…';
     try {
       const html = await abrir(passe);
-      try { localStorage.setItem('miami27-passe', passe); } catch {}
+      try { localStorage.setItem(AQUI, passe); } catch {}
       mostrar(html);
+      return true;
     } catch {
-      try { localStorage.removeItem('miami27-passe'); } catch {}
+      if (!deOutra) { try { localStorage.removeItem(AQUI); } catch {} }
       bt.disabled = false;
       msg.textContent = lembrada ? '' : 'Não é essa. Tenta outra vez.';
+      return false;
     }
   }
   document.getElementById('porta').addEventListener('submit', e => { e.preventDefault(); tentar(document.getElementById('passe').value.trim(), false); });
-  let guardada = null;
-  try { guardada = localStorage.getItem('miami27-passe'); } catch {}
-  if (guardada) tentar(guardada, true);
+  const ler = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  (async () => {
+    const guardada = ler(AQUI);
+    if (guardada && await tentar(guardada, true)) return;
+    for (const k of TAMBEM) { const outra = ler(k); if (outra && outra !== guardada && await tentar(outra, true, true)) return; }
+  })();
 }
 </script>
 </body>
 </html>
 `;
 
-const [, , ordem, caminho] = process.argv;
+const [, , ordem, caminho, nome = 'index'] = process.argv;
 const passe = process.env.MIAMI_PASSE;
-if (!passe || !caminho || !['abrir', 'fechar'].includes(ordem)) {
-  console.error('Uso: MIAMI_PASSE=… node scripts/miami.mjs abrir|fechar <ficheiro.html>');
+const pagina = PAGINAS[nome];
+if (!caminho || !pagina || !['abrir', 'fechar', 'montar'].includes(ordem) || (ordem !== 'montar' && !passe)) {
+  console.error('Uso: MIAMI_PASSE=… node scripts/miami.mjs abrir|fechar <ficheiro.html> [viagem]\n     node scripts/miami.mjs montar <pacote.json> [viagem]');
   process.exit(1);
 }
-await (ordem === 'fechar' ? fechar(caminho, passe) : abrir(caminho, passe));
+if (ordem === 'montar') montar(caminho, pagina);
+else await (ordem === 'fechar' ? fechar(caminho, passe, pagina) : abrir(caminho, passe, pagina));

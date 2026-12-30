@@ -159,6 +159,10 @@
       "destination": "/miami/index.html"
     },
     {
+      "source": "/miami/viagem",
+      "destination": "/miami/viagem.html"
+    },
+    {
       "source": "/fundme",
       "destination": "/fundme.html"
     },

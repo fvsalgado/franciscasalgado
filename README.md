@@ -372,6 +372,32 @@ Frankfurter (BCE), ambos sem chave, e ficam guardados no telemóvel com a hora
 a que vieram. `?agora=2027-01-03T07:00-05:00` mostra a página como estaria
 nessa hora, para ensaiar.
 
+### A página da viagem (/miami/viagem)
+
+`franciscasalgado.golf/miami/viagem` é o guia que o Pedro fez para a mesma
+viagem: o plano dia a dia, a lista de tarefas, restaurantes, atividades, golfe
+e voos, hotel e carro. Está atrás de uma porta igual, em `miami/viagem.html`,
+e apanha as mesmas regras do `vercel.json` (fora dos motores de busca, sem
+`Referer`). Não tem guarda sem rede.
+
+A página nasce fora do sítio, com a lista numa base de dados que aqui não
+existe. `scripts/miami-viagem.mjs` prepara-a: letras de `/fonts`
+(`outfit.woff2`), e a lista dentro da página, como estava no dia em que se
+preparou. O que cada um marca, escreve ou apaga fica só no telemóvel dele.
+
+```
+node scripts/miami-viagem.mjs pagina.html lista.json /tmp/viagem.html
+MIAMI_PASSE=… node scripts/miami.mjs fechar /tmp/viagem.html viagem
+```
+
+Quem cifrar a página no próprio telemóvel, para a palavra-passe não passar
+por mais ninguém, traz só o pacote já cifrado e monta-o:
+`node scripts/miami.mjs montar /tmp/pacote.json viagem`.
+
+A porta lembra-se da palavra-passe desta página e, se não a tiver, experimenta
+a que o telemóvel guardou em `/miami`, sem lhe mexer: com a mesma
+palavra-passe nas duas, quem abriu uma abre a outra sem a escrever.
+
 ## Rumo à Florida (/fundme)
 
 > **Fora do ar desde 30 de novembro de 2026**, com o ecrã da TV. O
