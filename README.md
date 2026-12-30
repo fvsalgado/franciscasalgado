@@ -390,9 +390,15 @@ node scripts/miami-viagem.mjs pagina.html lista.json /tmp/viagem.html
 MIAMI_PASSE=… node scripts/miami.mjs fechar /tmp/viagem.html viagem
 ```
 
-Quem cifrar a página no próprio telemóvel, para a palavra-passe não passar
-por mais ninguém, traz só o pacote já cifrado e monta-o:
-`node scripts/miami.mjs montar /tmp/pacote.json viagem`.
+Para a atualizar sem voltar a pedir a palavra-passe ao Pedro, cifra-se com a
+chave já tirada dela. Ele escreve a palavra-passe uma vez, no telemóvel dele,
+e de lá sai só essa chave e o sal (`{ it, sal, k }`), que ficam fora do
+repositório. A chave só serve para esta página e não dá a conhecer a
+palavra-passe:
+
+```
+node scripts/miami.mjs selar /tmp/viagem.html /tmp/chave.json viagem
+```
 
 A porta lembra-se da palavra-passe desta página e, se não a tiver, experimenta
 a que o telemóvel guardou em `/miami`, sem lhe mexer: com a mesma

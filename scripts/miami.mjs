@@ -21,10 +21,10 @@
  *   MIAMI_PASSE=… node scripts/miami.mjs abrir /tmp/viagem.html viagem
  *   MIAMI_PASSE=… node scripts/miami.mjs fechar /tmp/viagem.html viagem
  *
- * E, para quem cifrou a página noutro lado (no telemóvel, sem a palavra-passe
- * passar por mais ninguém) e só traz o pacote já cifrado:
+ * E, para a atualizar sem voltar a pedir a palavra-passe a quem a escolheu,
+ * cifra-se com a chave já tirada dela (ver selar, mais abaixo):
  *
- *   node scripts/miami.mjs montar /tmp/pacote.json viagem
+ *   node scripts/miami.mjs selar /tmp/viagem.html /tmp/chave.json viagem
  */
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -88,16 +88,27 @@ async function fechar(origem, passe, pagina) {
   console.log(`miami/${pagina.ficheiro}: ${claro.length} caracteres em claro, cifrados.`);
 }
 
-/* Um pacote cifrado noutro lado, com a mesma receita: confere-se o feitio (a
- * palavra-passe não está aqui para conferir mais) e põe-se atrás da porta. */
-function montar(origem, pagina) {
-  const p = JSON.parse(readFileSync(origem, 'utf8'));
-  const certo = p && p.v === 1 && p.it === ITERACOES
-    && [p.sal, p.iv, p.dados].every(x => typeof x === 'string' && /^[A-Za-z0-9+/]+={0,2}$/.test(x))
-    && deB64(p.sal).length === 16 && deB64(p.iv).length === 12 && deB64(p.dados).length > 16;
-  if (!certo) throw new Error('O pacote não tem o feitio que a porta sabe abrir.');
-  porta(pagina, { v: p.v, it: p.it, sal: p.sal, iv: p.iv, dados: p.dados });
-  console.log(`miami/${pagina.ficheiro}: pacote de ${deB64(p.dados).length - 16} bytes em claro, montado.`);
+/* Cifrar sem a palavra-passe, com a chave que dela se tirou uma vez.
+ *
+ * Quem escolhe a palavra-passe escreve-a no telemóvel dele e de lá sai só a
+ * chave (os 32 bytes do PBKDF2) e o sal com que foi tirada: { it, sal, k }.
+ * Esse ficheiro fica fora do repositório. A chave só serve para páginas
+ * cifradas com este sal; não é a palavra-passe, nem abre a outra página,
+ * mesmo que a palavra-passe seja a mesma. A porta não nota a diferença: tira
+ * a mesma chave da palavra-passe e do sal que vem no pacote. */
+async function selar(origem, ficheiroDaChave, pagina) {
+  const c = JSON.parse(readFileSync(ficheiroDaChave, 'utf8'));
+  const certo = c && c.it === ITERACOES && [c.sal, c.k].every(x => typeof x === 'string' && /^[A-Za-z0-9+/]+={0,2}$/.test(x))
+    && deB64(c.sal).length === 16 && deB64(c.k).length === 32;
+  if (!certo) throw new Error('A chave não tem o feitio esperado: { it, sal, k }.');
+  const claro = paraOSitio(readFileSync(origem, 'utf8'));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const k = await subtle.importKey('raw', deB64(c.k), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+  const cifrado = await subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(claro));
+  const volta = new TextDecoder().decode(await subtle.decrypt({ name: 'AES-GCM', iv }, k, cifrado));
+  if (volta !== claro) throw new Error('O que se cifrou não abre com a mesma chave.');
+  porta(pagina, { v: 1, it: ITERACOES, sal: c.sal, iv: b64(iv), dados: b64(new Uint8Array(cifrado)) });
+  console.log(`miami/${pagina.ficheiro}: ${claro.length} caracteres em claro, cifrados com a chave guardada.`);
 }
 
 async function abrir(saida, passe, pagina) {
@@ -202,12 +213,13 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--laranja);outlin
 </html>
 `;
 
-const [, , ordem, caminho, nome = 'index'] = process.argv;
+const [, , ordem, caminho, ...resto] = process.argv;
+const ficheiroDaChave = ordem === 'selar' ? resto.shift() : null;
+const pagina = PAGINAS[resto[0] || 'index'];
 const passe = process.env.MIAMI_PASSE;
-const pagina = PAGINAS[nome];
-if (!caminho || !pagina || !['abrir', 'fechar', 'montar'].includes(ordem) || (ordem !== 'montar' && !passe)) {
-  console.error('Uso: MIAMI_PASSE=… node scripts/miami.mjs abrir|fechar <ficheiro.html> [viagem]\n     node scripts/miami.mjs montar <pacote.json> [viagem]');
+if (!caminho || !pagina || !['abrir', 'fechar', 'selar'].includes(ordem) || (ordem === 'selar' ? !ficheiroDaChave : !passe)) {
+  console.error('Uso: MIAMI_PASSE=… node scripts/miami.mjs abrir|fechar <ficheiro.html> [viagem]\n     node scripts/miami.mjs selar <ficheiro.html> <chave.json> [viagem]');
   process.exit(1);
 }
-if (ordem === 'montar') montar(caminho, pagina);
+if (ordem === 'selar') await selar(caminho, ficheiroDaChave, pagina);
 else await (ordem === 'fechar' ? fechar(caminho, passe, pagina) : abrir(caminho, passe, pagina));
