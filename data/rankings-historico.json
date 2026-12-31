@@ -300,6 +300,13 @@
       "egr": 648,
       "egrEscalao": 204,
       "escalao": "U18"
+    },
+    {
+      "data": "2026-12-31",
+      "wagr": 2021,
+      "egr": 631,
+      "egrEscalao": 199,
+      "escalao": "U18"
     }
   ]
 }
